@@ -1,10 +1,16 @@
 """Pull the eval kernel log and print the verdict + key metrics."""
 import json
 import re
+import sys
+from pathlib import Path
+
 import requests
 
-d = json.load(open(r"C:\Users\stream\.kaggle\kaggle.json"))
-h = {"Authorization": "Bearer " + d["key"]}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kaggle_auth import api_headers  # noqa: E402
+
+h = api_headers()
 SLUG = "phase-5-edsr-small-eval-vs-bicubic"
 r = requests.get(
     f"https://www.kaggle.com/api/v1/kernels/output?userName=aymencharafedn&kernelSlug={SLUG}",

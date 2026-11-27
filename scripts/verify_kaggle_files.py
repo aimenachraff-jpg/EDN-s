@@ -3,11 +3,15 @@ exactly the expected train+val tiles, compared against the local tile-index CSVs
 import collections
 import json
 import sys
+from pathlib import Path
 
 import requests
 
-D = json.load(open(r"C:\Users\stream\.kaggle\kaggle.json"))
-H = {"Authorization": "Bearer " + D["key"]}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kaggle_auth import api_headers  # noqa: E402
+
+H = api_headers()
 BASE = "https://www.kaggle.com/api/v1/datasets/list/aymencharafedn/s2-tiles-trainval"
 
 files = []
@@ -53,7 +57,9 @@ import glob
 from pathlib import Path
 
 expected = {}
-for p in glob.glob(r"C:\Users\stream\Desktop\m2 pfe\MASTER2-A1\data\metadata\sentinel2\full\*_tile_index.csv"):
+_tile_index_dir = Path(__file__).resolve().parents[1] / "data" / "metadata" / "sentinel2" / "full"
+for p in sorted(_tile_index_dir.glob("*_tile_index.csv")):
+    p = str(p)
     if "_test_" in p:
         continue
     name = Path(p).name.replace("_tile_index.csv", "")

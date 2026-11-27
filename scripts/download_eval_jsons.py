@@ -1,10 +1,16 @@
 """Download phase5_eval.json and train_summary.json from the eval kernel output."""
 import json
 import os
+import sys
+from pathlib import Path
+
 import requests
 
-d = json.load(open(r"C:\Users\stream\.kaggle\kaggle.json"))
-h = {"Authorization": "Bearer " + d["key"]}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kaggle_auth import api_headers  # noqa: E402
+
+h = api_headers()
 SLUG = "phase-5-edsr-small-eval-vs-bicubic"
 targets = {"phase5_eval.json", "train_summary.json"}
 
@@ -22,7 +28,7 @@ while True:
     if not out.get("hasNextPageToken") or not tok:
         break
 
-dest = r"C:\Users\stream\Desktop\m2 pfe\MASTER2-A1\tmp\kaggle_eval_out"
+dest = str(Path(__file__).resolve().parents[1] / "tmp" / "kaggle_eval_out")
 os.makedirs(dest, exist_ok=True)
 for f in all_files:
     name = f.get("fileName") or f.get("fileNameNullable")

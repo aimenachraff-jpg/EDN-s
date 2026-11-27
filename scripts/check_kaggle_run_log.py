@@ -1,9 +1,15 @@
 """Inspect the Kaggle kernel run log fully (times, pages) and file pagination."""
 import json
+import sys
+from pathlib import Path
+
 import requests
 
-d = json.load(open(r"C:\Users\stream\.kaggle\kaggle.json"))
-h = {"Authorization": "Bearer " + d["key"]}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kaggle_auth import api_headers  # noqa: E402
+
+h = api_headers()
 url = ("https://www.kaggle.com/api/v1/kernels/output?userName=aymencharafedn"
        "&kernelSlug=notebookcd261f5e8e")
 r = requests.get(url, headers=h, timeout=60)

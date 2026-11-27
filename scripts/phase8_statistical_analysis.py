@@ -5,10 +5,11 @@ Produces results/metrics/phase8_statistical_analysis.json with:
   - Phase 6: McNemar's test (paired hallucination), Wilson CIs, chi-square
 """
 import json, math, os, sys
+from pathlib import Path
 import numpy as np
 from scipy import stats
 
-ROOT = r"C:\Users\stream\Desktop\m2 pfe\MASTER2-A1"
+ROOT = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 

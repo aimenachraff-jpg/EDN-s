@@ -1,10 +1,11 @@
 """Benchmark CPU inference + verify test-tile path resolution."""
 import csv, os, sys, time
+from pathlib import Path
 import numpy as np
 import torch, yaml, rasterio
 from omegaconf import OmegaConf
 
-ROOT = r"C:\Users\stream\Desktop\m2 pfe\MASTER2-A1"
+ROOT = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 

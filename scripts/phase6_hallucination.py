@@ -18,7 +18,7 @@ import torch, yaml, rasterio
 from pathlib import Path
 from omegaconf import OmegaConf
 
-ROOT = r"C:\Users\stream\Desktop\m2 pfe\MASTER2-A1"
+ROOT = str(Path(__file__).resolve().parents[1])
 sys.path.insert(0, ROOT)
 os.chdir(ROOT)
 

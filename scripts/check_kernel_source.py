@@ -1,9 +1,15 @@
 """Verify the pushed kernel's effective settings and run status."""
 import json
+import sys
+from pathlib import Path
+
 import requests
 
-d = json.load(open(r"C:\Users\stream\.kaggle\kaggle.json"))
-h = {"Authorization": "Bearer " + d["key"]}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from kaggle_auth import api_headers  # noqa: E402
+
+h = api_headers()
 base = "https://www.kaggle.com/api/v1"
 SLUG = "phase-5-edsr-small-x4-training-s2-sim-alsat-2b"
 
