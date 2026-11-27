@@ -135,7 +135,7 @@ MASTER2-A1/
 - **Phase 4**: Baseline Implementation ✅ **COMPLETE** (2026-11-15; M4 draft + user approvals recorded; execution starts with the Kaggle upload)
 - **Phase 5**: Super-Resolution Experiments ✅ **COMPLETE** (2026-11-18)
 - **Phase 6**: Hallucination-Aware Evaluation ✅ **COMPLETE** (2026-11-18)
-- **Phase 7**: Downstream Task Evaluation ⏳ **Optional** (framework implemented, task model training needed)
+- **Phase 7**: Downstream Task Evaluation ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
 - **Phase 8**: Statistical Analysis & Discussion ✅ **COMPLETE** (2026-11-18)
 - **Phase 9**: Thesis Writing & Final Validation 🔄 **In progress**
 
@@ -194,7 +194,7 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 
 **Phase 6 — Hallucination-Aware Evaluation:** ✅ COMPLETE (2026-11-18): 1,742 clean test tiles; EDSR hallucination 6.89% vs bicubic 13.03%.
 
-**Phase 7 — Downstream Task Evaluation:** ⏳ Optional (task model training needed; framework implemented in src/downstream/tasks.py)
+**Phase 7 — Downstream Task Evaluation:** ⏳ ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
 
 **Phase 8 — Statistical Analysis & Discussion:** ✅ COMPLETE (2026-11-18): Cohen's d 6.19, McNemar p<0.001 for textural/spectral.
 

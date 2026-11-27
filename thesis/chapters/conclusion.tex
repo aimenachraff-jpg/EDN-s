@@ -6,4 +6,4 @@ This thesis demonstrates that deep-learning super-resolution (EDSR-small) on ALS
     \item The perception-distortion tradeoff does not necessarily hold: EDSR achieves both lower distortion AND fewer hallucinations.
 \end{enumerate}
 
-The detection framework and evaluator are reusable for other SR methods and datasets. Future work includes evaluating SwinIR/Real-ESRGAN (kernels prepared but blocked by GPU quota), training task models for semantic hallucination detection, and validating metrics against expert annotations (H2).
+The detection framework and evaluator are reusable for other SR methods and datasets. Phase~7 completed the semantic axis on EuroSAT-MS (4,139 test patches): HR accuracy 0.978, bicubic 0.376 (61.5\% relative drop, detected), EDSR 0.445 (54.5\% relative drop, detected). Future work includes evaluating SwinIR/Real-ESRGAN (kernels prepared but blocked by GPU quota) and validating metrics against expert annotations (H2).

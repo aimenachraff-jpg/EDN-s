@@ -108,35 +108,34 @@ Expected: two new JSON files; update `results/tables/` after both exist.
 - `SmallCNN(in_channels=4, num_classes=10) -> logits[B,10]`
 - `train_classifier(model, train_loader, val_loader, epochs, lr, device) -> history`
 - `semantic_drop(hr_correct, sr_correct) -> {"absolute_drop": float, "relative_drop": float, "detected": bool}`
-- `evaluate_models(sr_outputs, classifier, labels) -> {model: {"accuracy": float, "macro_f1": float, "semantic_hallucination_rate": float}}`
+- `evaluate_predictions(sr_outputs, hr_reference) -> {model: {"accuracy": float, "macro_f1": float, "semantic_hallucination_rate": float}}`
 
-- [ ] **Step 1: Download and extract EuroSAT MS**
+- [x] **Step 1: Download and extract EuroSAT MS**
 
-Download `EuroSAT_MS.zip` (2.07 GB) from Zenodo record 7711810 into `data/raw/eurosat/`, verify size, extract.
-Expected: 27,000 `.tif` patches under `data/raw/eurosat/`.
+Download `EuroSAT_MS.zip` (2.07 GB) from Zenodo record 7711810 into `data/raw/eurosat/`, verify size, extract. Expected: 27,000 `.tif` patches under `data/raw/eurosat/`.
 
-- [ ] **Step 2: Write failing loader test**
+- [x] **Step 2: Write failing loader test**
 
 Test that one sample has shape `(4, 64, 64)`, dtype float32, values in `[0, 1]`, and label in `[0, 9]`.
 
-- [ ] **Step 3: Implement `eurosat.py`**
+- [x] **Step 3: Implement `eurosat.py`**
 
 Select B2/B3/B4/B8 (indices 1/2/3/7), divide by 10000, clip to `[0, 1]`; stratified 70/15/15 split with seed 42 written to `data/splits/eurosat_{train,val,test}.csv`.
 
-- [ ] **Step 4: Write failing classifier/metric tests**
+- [x] **Step 4: Write failing classifier/metric tests**
 
 Forward pass shape `[2, 10]`; perfect predictions give accuracy 1.0 and semantic drop 0.0; a classifier with 12.5% relative drop is not detected, 20% is detected.
 
-- [ ] **Step 5: Implement `classifier.py` and `semantic.py`**
+- [x] **Step 5: Implement `classifier.py` and `semantic.py`**
 
 SmallCNN: four conv blocks (32/64/128/256), global average pool, dropout 0.3, linear 10. Train with AdamW 1e-3, cosine schedule, 15 epochs, batch 128, seed 42. Early stop on val accuracy.
 
-- [ ] **Step 6: Train and sanity-check**
+- [x] **Step 6: Train and sanity-check**
 
 Run `python scripts/phase7_downstream.py --stage train`.
 Expected: val accuracy ≥ 0.80 and every class predicted at least once; otherwise stop and report.
 
-- [ ] **Step 7: Evaluate HR / bicubic / EDSR**
+- [x] **Step 7: Evaluate HR / bicubic / EDSR**
 
 Degrade each test HR patch with `create_degradation().forward_ms_only`, upsample with bicubic and EDSR-small, classify all three.
 Expected: `results/metrics/phase7_eurosat.json` with per-model accuracy, macro-F1, and semantic hallucination rate; HR is the ceiling.

@@ -86,8 +86,8 @@ reconstruction workflow, the evaluation suite, and the hallucination-detection t
 | Training pipeline | Implemented and run | 300 epochs on Kaggle 2× T4; `results/metrics/phase5_train_summary.json` |
 | Quality evaluation | Implemented and run | 30 validation pairs; `results/metrics/phase5_edsr_small_eval.json` |
 | Hallucination detection (spectral, structural, textural) | Implemented and run | 1,742 test tiles; `results/metrics/phase6_hallucination.json` |
-| Hallucination detection (semantic) | Implemented, **not evaluated** | Requires a downstream task model |
-| Downstream task evaluation | Framework only | `src/downstream/tasks.py`; no task model was trained |
+| Hallucination detection (semantic) | Implemented and run | EuroSAT test split; `results/metrics/phase7_eurosat.json` |
+| Downstream task evaluation | Implemented and run | Fixed-backbone on EuroSAT (4,139 test patches) |
 | SwinIR-base / Real-ESRGAN | Code and configs present, **no completed runs** | `configs/models/` |
 | Real ALSAT-2B imagery | **Not available / not used** | All experiments use Sentinel-2 with simulated degradation |
 | Unit tests | 246 passing | `python -m pytest tests/ -q` |
@@ -626,9 +626,12 @@ keep the shared behaviour consistent.
    acquisition chain.
 3. **Hallucination detection is reference-based.** It requires an HR reference and cannot
    certify an image in the absence of one.
-4. **Semantic hallucination was not evaluated.** The interface exists, but no downstream
-   task model was trained.
-5. **Downstream task evaluation is a framework only.** No task-driven results are claimed.
+4. **Semantic hallucination (Phase 7).** Evaluated on EuroSAT-MS (4,139 test patches): HR
+   classifier accuracy 0.978; bicubic 0.376 (61.5% relative drop, detected); EDSR 0.445
+   (54.5% relative drop, detected). Note the domain gap: EuroSAT is L1C TOA reflectance
+   while the SR model was trained on L2A surface reflectance, and labels are scene-level.
+5. **SwinIR-base / Real-ESRGAN.** Code and configs present, but no completed runs; not
+   benchmarked. (Kaggle kernels failed/cancelled.)
 6. **Single training run.** The reported model is one seed (42); run-to-run variance was
    not measured.
 7. **Small validation set.** Quality metrics use 30 validation pairs; the confidence
@@ -637,8 +640,6 @@ keep the shared behaviour consistent.
    This is reported rather than hidden.
 9. **PSNR significance is approximate.** Per-pair values were not saved, so the test uses
    summary statistics.
-10. **SwinIR and Real-ESRGAN are not benchmarked here.** Their code and configs exist, but
-    no completed results are included.
 
 ---
 

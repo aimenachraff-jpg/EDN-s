@@ -32,8 +32,9 @@ the work; it is the boundary of the claims.
 | Quality metrics use 30 validation pairs | The sample is small; confidence intervals are correspondingly wide. |
 | Per-pair PSNR was not saved | The PSNR significance test uses summary statistics and is a conservative approximation, not an exact paired test. |
 | Hallucination detection is reference-based | It requires an aligned HR reference. It cannot certify an image without one. |
-| Semantic hallucination was not evaluated | The interface exists, but no downstream task model was trained. |
-| Downstream task evaluation is a framework only | No classification, segmentation, detection or change-detection results are claimed. |
+| Semantic hallucination evaluated (Phase 7) | On EuroSAT-MS (4,139 test patches): HR 0.978, bicubic 0.376 (61.5% relative drop, detected), EDSR 0.445 (54.5% relative drop, detected). Domain gap: EuroSAT is L1C TOA reflectance; labels are scene-level. |
+| Downstream task evaluation (Phase 7) | Fixed-backbone on EuroSAT; results in `results/metrics/phase7_eurosat.json`. |
+| SwinIR-base / Real-ESRGAN not benchmarked | Code and configs present, but no completed runs (Kaggle kernels failed/cancelled). |
 | Structural hallucination favours bicubic | 2 tiles vs 0 in the reported run (0.11% vs 0.00%). This is reported, not hidden. |
 | No human annotation study | `AnnotationProtocol` is implemented but was not run with experts. |
 | Thresholds are fixed | The detector uses protocol thresholds (e.g., SAM > 0.175 rad, 20% GLCM entropy mismatch). Sensitivity to those thresholds was not analysed. |
@@ -70,5 +71,6 @@ Within the simulated setting, the reported experiments support these statements:
 - The textural and spectral differences are statistically significant under McNemar’s
   test; the structural difference is not.
 
-They do **not** support claims about real ALSAT-2B performance, semantic hallucination,
-downstream task utility, or the superiority of EDSR-small over other SR architectures.
+They do **not** support claims about real ALSAT-2B performance, the superiority of
+EDSR-small over other SR architectures, or generalization beyond the EuroSAT domain
+gap noted above.

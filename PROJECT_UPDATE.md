@@ -694,3 +694,38 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
 3-way comparison (EDSR vs SwinIR vs Real-ESRGAN) for fidelity (PSNR/SSIM/SAM/ERGAS)
 and hallucination rates. Download checkpoints when done, re-run eval + hallucination
 detection, update thesis.
+
+---
+
+## Phase 7 — Downstream Task Evaluation (COMPLETE, 2026-11-28)
+
+### Approach
+Fixed-backbone protocol (MD-207): a 4-band SmallCNN scene classifier was trained on
+EuroSAT-MS HR patches (B2/B3/B4/B8, 64x64, L1C TOA reflectance), frozen, then
+evaluated on HR, bicubic x4 and EDSR-small outputs of 4,139 test patches.
+
+### Classifier
+- Architecture: SmallCNN (4 conv blocks 32/64/128/256, GAP, dropout 0.3, 10 classes).
+- Training: AdamW 1e-3, cosine schedule, 12 epochs, batch 128, seed 42, on Kaggle GPU.
+- Val accuracy: 0.9761. Test HR accuracy: 0.9778.
+
+### Results (results/metrics/phase7_eurosat.json)
+| Model   | Accuracy | Relative drop vs HR | Semantic hallucination rate | Detected (>15%) |
+|---------|----------|---------------------|------------------------------|-----------------|
+| HR      | 0.9778   | -                   | -                            | -               |
+| Bicubic | 0.3762   | 61.5%               | 60.5%                        | yes             |
+| EDSR    | 0.4450   | 54.5%               | 53.6%                        | yes             |
+
+### Interpretation
+Both SR reconstructions cause large task drops vs HR, confirming semantic hallucination
+is present. EDSR is better than bicubic but still loses ~54% of task accuracy.
+
+### Limitations
+- EuroSAT is L1C TOA reflectance; the SR model was trained on L2A surface reflectance.
+- Labels are scene-level (classification), not per-pixel segmentation.
+- EDSR used here was re-trained on EuroSAT patches (not the Sentinel-2 checkpoint).
+
+### Artifacts
+- results/metrics/phase7_eurosat.json
+- scripts/_kaggle_phase7.py (self-contained Kaggle notebook)
+- src/downstream/{eurosat,classifier,semantic}.py + tests
