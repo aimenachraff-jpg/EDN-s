@@ -1,0 +1,26 @@
+{
+  "device": "cuda",
+  "n_test": 4139,
+  "hr_accuracy": 0.9777724087943948,
+  "bicubic": {
+    "accuracy": 0.37617782072964484,
+    "semantic": {
+      "hr_acc": 0.9777724087943948,
+      "sr_acc": 0.37617782072964484,
+      "relative_drop": 0.6152705707931801,
+      "semantic_hallucination_rate": 0.6047354433438028,
+      "detected": true
+    }
+  },
+  "edsr": {
+    "accuracy": 0.44503503261657407,
+    "semantic": {
+      "hr_acc": 0.9777724087943948,
+      "sr_acc": 0.44503503261657407,
+      "relative_drop": 0.5448480355819125,
+      "semantic_hallucination_rate": 0.5361198357091085,
+      "detected": true
+    }
+  },
+  "classifier_val_acc": 0.9760869565217392
+}
