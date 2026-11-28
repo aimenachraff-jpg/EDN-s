@@ -20,6 +20,11 @@ from .detection import (
     AnnotationProtocol,
     validate_hallucination_metrics,
 )
+from .semantic import (
+    SEMANTIC_TASK_DROP_THRESHOLD,
+    evaluate_predictions,
+    semantic_drop,
+)
 
 __all__ = [
     "HallucinationType",
@@ -28,4 +33,7 @@ __all__ = [
     "AnnotationSample",
     "AnnotationProtocol",
     "validate_hallucination_metrics",
+    "SEMANTIC_TASK_DROP_THRESHOLD",
+    "semantic_drop",
+    "evaluate_predictions",
 ]

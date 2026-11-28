@@ -5,7 +5,7 @@ package root or from the submodule named below.
 
 ```python
 import edns
-print(edns.__version__)  # 1.0.2
+print(edns.__version__)  # 1.1.0
 ```
 
 ---

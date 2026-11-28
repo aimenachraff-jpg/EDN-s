@@ -37,7 +37,7 @@ This adds `pytest`, `black`, `flake8`, `mypy` and `pre-commit`.
 
 ```bash
 python -c "import edns; print(edns.__version__)"
-# 1.0.2
+# 1.1.0
 
 python -c "from edns.models import EDSR; print(sum(p.numel() for p in EDSR().parameters()))"
 # 1518764
@@ -49,7 +49,7 @@ Run the test suite:
 
 ```bash
 python -m pytest tests/ -q
-# 246 passed
+# 266 passed
 ```
 
 ## Model weights

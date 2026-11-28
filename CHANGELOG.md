@@ -6,11 +6,24 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-Documentation and packaging pass. No model architecture, training methodology or reported
-result was changed.
+## [1.1.0] - 2026-11-28
+
+Phase 7 (downstream/semantic hallucination) is complete and ships in the package, plus
+the documentation and packaging pass that was pending since 1.0.2.
 
 ### Added
 
+- Semantic hallucination evaluation on a frozen downstream task: `edns.hallucination`
+  gains `semantic_drop` and `evaluate_predictions`, and a new `edns.downstream` module
+  provides the `SmallCNN` classifier with `train_classifier`, `evaluate_classifier` and
+  `predict_tensor`. All are re-exported from the top-level `edns` namespace.
+- Phase 7 downstream results on EuroSAT-MS (4,139 test patches): HR 0.978, bicubic x4
+  0.376 (61.5% relative drop, detected), EDSR-small 0.445 (54.5% relative drop,
+  detected). Metrics in `results/metrics/phase7_eurosat.json`; summary table in
+  `results/tables/phase7_eurosat_table.md`.
+- Kaggle helpers: `scripts/kaggle_auth.py` (credential loading), `scripts/kaggle_push_kernel.py`
+  (REST kernel push) and `scripts/kaggle_phase7_eurosat.py` (the self-contained notebook
+  that produced the Phase 7 numbers).
 - Documentation suite: installation, quick start, dataset, training, evaluation,
   architecture, API reference, reproducibility and limitations.
 - `README.md` rewritten with verified metrics, the EDN-S / research distinction, and an
@@ -24,6 +37,9 @@ result was changed.
 
 ### Fixed
 
+- Kaggle push scripts no longer embed an access token. Credentials are resolved from
+  `KAGGLE_ACCESS_TOKEN`, `~/.kaggle/access_token` or `~/.kaggle/kaggle.json`, and the
+  scripts derive paths from `__file__` instead of hard-coded user directories.
 - Missing `Optional` and `Path` imports in `src/edns/utils/helpers.py`.
 - `run_sr(compute_hallucination=True)` read a non-existent `any_hallucination` key and
   looked for categories at the wrong level of the `detect_all()` result. The report now
@@ -37,11 +53,19 @@ result was changed.
 
 ### Changed
 
-- Version aligned to `1.0.2` across `pyproject.toml`, `edns.__version__` and the README.
+- README, `AGENTS.md`, `PROJECT_UPDATE.md` and `docs/limitations.md` now record Phase 7
+  as complete; semantic hallucination is no longer described as unevaluated. The thesis
+  (24 pages) was rebuilt with the Phase 7 results in the conclusion.
+- Version bumped to 1.1.0 across `pyproject.toml`, `edns.__version__`, `CITATION.cff`
+  and the documentation.
 - `pyproject.toml` description, keywords, authors, URLs, extras and package data updated.
 - The invalid `gui = ["tkinter"]` extra was removed; `full` now means `edns[dev,cloud]`.
 - LICENSE copyright holder updated to the canonical author name.
 - `.gitignore` allows `docs/assets/` images to be tracked.
+
+### Removed
+
+- Throwaway Kaggle diagnostic and push helpers superseded by `scripts/kaggle_push_kernel.py`.
 
 ## [1.0.2] - 2026-11-19
 

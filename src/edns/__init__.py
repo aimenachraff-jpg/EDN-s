@@ -9,7 +9,7 @@ Author: Chekalil Aimene Charef Eddine
 License: MIT
 """
 
-__version__ = "1.0.2"
+__version__ = "1.1.0"
 __author__ = "Chekalil Aimene Charef Eddine"
 
 from .models import (
@@ -40,6 +40,22 @@ from .evaluation import (
     compute_all_metrics,
 )
 
+from .hallucination import (
+    SEMANTIC_TASK_DROP_THRESHOLD,
+    evaluate_predictions,
+    semantic_drop,
+    HallucinationType,
+    HallucinationThresholds,
+    HallucinationDetector,
+)
+
+from .downstream import (
+    SmallCNN,
+    train_classifier,
+    evaluate_classifier as evaluate_downstream_classifier,
+    predict_tensor as predict_downstream_tensor,
+)
+
 __all__ = [
     "EDSR",
     "EDSRPretrained",
@@ -57,4 +73,14 @@ __all__ = [
     "compute_sam",
     "compute_ergas",
     "compute_all_metrics",
+    "SEMANTIC_TASK_DROP_THRESHOLD",
+    "semantic_drop",
+    "evaluate_predictions",
+    "HallucinationType",
+    "HallucinationThresholds",
+    "HallucinationDetector",
+    "SmallCNN",
+    "train_classifier",
+    "evaluate_downstream_classifier",
+    "predict_downstream_tensor",
 ]
