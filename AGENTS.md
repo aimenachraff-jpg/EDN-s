@@ -135,7 +135,7 @@ MASTER2-A1/
 - **Phase 6**: Hallucination-Aware Evaluation ✅ **COMPLETE** (2026-11-18)
 - **Phase 7**: Downstream Task Evaluation ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
 - **Phase 8**: Statistical Analysis & Discussion ✅ **COMPLETE** (2026-11-18)
-- **Phase 9**: Thesis Writing & Final Validation 🔄 **In progress**
+- **Phase 9**: Thesis Writing & Final Validation ✅ **COMPLETE** (2026-11-28; thesis rebuilt with Phase 7 results, 24 pages)
 
 ## Approval Gates
 **Must request human approval before:**
@@ -170,7 +170,7 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 - Flag risks and blockers early
 - Document all decisions in `docs/methodology_decisions.md`
 
-## Current Status (Phase 9 — In progress, 2026-11-18)
+## Current Status (Phase 9 — Complete, 2026-11-28)
 
 **Full acquisition completed and verified (supervisor approved 2026-11-14):**
 
@@ -196,7 +196,7 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 
 **Phase 8 — Statistical Analysis & Discussion:** ✅ COMPLETE (2026-11-18): Cohen's d 6.19, McNemar p<0.001 for textural/spectral.
 
-**Phase 9 — Thesis Writing & Final Validation:** ✅ COMPLETE (2026-11-19): LaTeX thesis `thesis/main.pdf` (19 pages) with all 8 chapters, bibliography, appendices. All results verified against JSON metrics files. EDSR-small 24.86 dB vs bicubic 21.83 dB (+3.03 dB); hallucination 6.89% vs 13.03%; Cohen's d 6.19, McNemar p<0.001 for textural/spectral.
+**Phase 9 — Thesis Writing & Final Validation:** ✅ COMPLETE (2026-11-28): LaTeX thesis `thesis/main.pdf` (24 pages) with all chapters, bibliography, appendices, and the Phase 7 semantic-hallucination results. All results verified against JSON metrics files. EDSR-small 24.86 dB vs bicubic 21.83 dB (+3.03 dB); hallucination 6.89% vs 13.03%; Cohen's d 6.19, McNemar p<0.001 for textural/spectral.
 **FreeLLMAPI:** ✅ **RUNNING** on `http://localhost:31415/v1`
 **Hardware:** Intel Iris Xe Graphics (integrated, 2GB shared VRAM) — **NO DEDICATED GPU**
 
