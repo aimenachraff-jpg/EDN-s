@@ -328,6 +328,19 @@ result = run_sr(
 print(result["hallucination_report"]["summary"])
 ```
 
+Semantic (downstream task) evaluation, new in 1.1.0:
+
+```python
+from edns import semantic_drop, SmallCNN, train_classifier, evaluate_downstream_classifier
+
+# After training/freezing a task model and predicting on HR and SR inputs:
+report = semantic_drop(hr_correct, sr_correct)   # boolean arrays, same length
+print(report["relative_drop"], report["detected"])
+```
+
+See [`docs/api.md`](docs/api.md#semantic-hallucination-downstream-task-drop) for the full
+signature and the returned fields.
+
 ---
 
 ## Usage

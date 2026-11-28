@@ -30,8 +30,21 @@ print(edns.__version__)  # 1.1.0
 | `compute_sam` | function | `edns.evaluation.metrics` |
 | `compute_ergas` | function | `edns.evaluation.metrics` |
 | `compute_all_metrics` | function | `edns.evaluation.metrics` |
+| `HallucinationType` | enum | `edns.hallucination.detection` |
+| `HallucinationThresholds` | dataclass | `edns.hallucination.detection` |
+| `HallucinationDetector` | class | `edns.hallucination.detection` |
+| `SEMANTIC_TASK_DROP_THRESHOLD` | constant | `edns.hallucination.semantic` |
+| `semantic_drop` | function | `edns.hallucination.semantic` |
+| `evaluate_predictions` | function | `edns.hallucination.semantic` |
+| `SmallCNN` | class | `edns.downstream.classifier` |
+| `train_classifier` | function | `edns.downstream.classifier` |
+| `evaluate_downstream_classifier` | function | `edns.downstream.classifier` |
+| `predict_downstream_tensor` | function | `edns.downstream.classifier` |
 
-Hallucination classes are exported from `edns.hallucination`, not from the package root.
+The hallucination and downstream names are re-exported from `edns.hallucination` and
+`edns.downstream` respectively. The classifier helpers are aliased at the package root
+(`evaluate_downstream_classifier`, `predict_downstream_tensor`) to avoid colliding with
+the SR evaluation metrics.
 
 ---
 
@@ -391,6 +404,65 @@ AnnotationProtocol(n_annotators: int = 3, target_kappa: float = 0.7)
 
 Helper for comparing detector output against human labels (precision, recall, F1).
 No human annotation study was conducted for the reported results.
+
+---
+
+## Semantic hallucination (downstream task drop)
+
+A semantic hallucination is a patch the frozen task model gets right on the HR
+reference but wrong on the SR reconstruction. Two NumPy helpers implement it:
+
+```python
+from edns import semantic_drop, evaluate_predictions
+
+# From per-item correctness flags
+result = semantic_drop(hr_correct, sr_correct)          # bool arrays, same shape
+
+# From class predictions and labels
+result = evaluate_predictions(hr_pred, sr_pred, labels)  # int arrays, same shape
+```
+
+`semantic_drop(hr_correct, sr_correct, threshold=0.15)` returns:
+
+| Key | Meaning |
+|---|---|
+| `hr_accuracy`, `sr_accuracy` | Task accuracy on HR and SR inputs |
+| `absolute_drop` | `hr_accuracy - sr_accuracy` |
+| `relative_drop` | `absolute_drop / hr_accuracy` |
+| `semantic_hallucination_rate` | Fraction correct on HR but wrong on SR |
+| `n_hallucinated`, `n` | Counts |
+| `detected` | `relative_drop > threshold` |
+| `threshold` | Threshold used |
+
+`evaluate_predictions` adds `n_correct_hr` and `n_correct_sr`. Both raise
+`ValueError` on shape mismatch or empty input.
+
+---
+
+## Downstream classifier
+
+```python
+from edns.downstream import SmallCNN, train_classifier, evaluate_classifier
+
+model = SmallCNN(in_channels=4, num_classes=10, dropout=0.3)
+history = train_classifier(
+    model, train_loader, val_loader,
+    epochs=12, lr=1e-3, device="cuda", seed=42,
+)
+metrics = evaluate_classifier(model, val_loader, device="cuda", num_classes=10)
+```
+
+| Function | Purpose |
+|---|---|
+| `SmallCNN(in_channels=4, num_classes=10, dropout=0.3)` | Four-block CNN for 64x64 patches |
+| `train_classifier(...)` | AdamW + cosine schedule, keeps the best validation weights |
+| `evaluate_classifier(...)` | Accuracy, macro-F1, per-class accuracy, confusion matrix, predictions |
+| `predict_tensor(model, batch, device)` | Argmax predictions for one normalised batch |
+| `set_seed(seed=42)` | NumPy/PyTorch seeding |
+
+Metrics are computed in NumPy, so `scikit-learn` is not a dependency. The protocol and
+the EuroSAT results are described in `docs/methodology_decisions.md` (MD-207) and
+`results/tables/phase7_eurosat_table.md`.
 
 ---
 
