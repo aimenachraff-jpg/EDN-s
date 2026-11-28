@@ -25,8 +25,8 @@ documentation claims that could not be confirmed.
 | GitHub homepage | **none set** |
 | GitHub size | ~12.7 MB |
 
-No secrets were found in tracked configuration placeholders (`.env.example` and
-`opencode.json` use environment-variable references only).
+No secrets were found in tracked configuration placeholders (`.env.example` uses
+environment-variable references only).
 
 ---
 
@@ -142,7 +142,7 @@ No secrets were found in tracked configuration placeholders (`.env.example` and
    `STATUS-Phase3-Final.md`, `phase_2_complete.md`, `sr_app.py`, `run_sr_app.bat`,
    `test_3panel.py`, `test_bicubic_vs_edsr.py`, `test_city_forest.py`,
    `test_high_var_patch.py`, `test_model_quick.py`, `test_real_s2.py`.
-   `AGENTS.md` and `opencode.json` are internal agent configuration.
+   `AGENTS.md` is internal agent configuration.
 
 ### 3.5 Structure
 

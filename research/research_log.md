@@ -3,11 +3,10 @@
 ## Phase 0: Infrastructure Audit (Corrected) — 2025-11-11
 - [x] Project directory structure created (38 directories)
 - [x] Python 3.10.11, PyTorch 2.3.0+cpu, Git 2.55.0 verified
-- [x] OpenCode desktop client running (session `ses_e3066ac28ffev0Vf7WsQiNsHHE`)
 - [x] FreeLLMAPI server healthy on `http://localhost:31415` (health=200)
 - [x] Key packages: rasterio, geopandas, timm, segmentation-models-pytorch, sentinelhub-py
 - [x] Git repository initialized, initial commit `16c6b3e`
-- [x] AGENTS.md, README.md, .gitignore, .env.example, opencode.json, PHASE_0_REPORT.md created
+- [x] AGENTS.md, README.md, .gitignore, .env.example, PHASE_0_REPORT.md created
 - [x] ALSAT-2B specs verified from ESA eoPortal (authoritative)
 
 ## Phase 1: Literature Review & Feasibility — 2025-11-12
@@ -92,7 +91,7 @@
 
 ## Open Questions / Blockers
 
-1. **FreeLLMAPI API Key** — Not in env vars or standard config paths; likely embedded in OpenCode desktop app. Need to extract or configure manually in `.env`.
+1. **FreeLLMAPI API Key** — Not in env vars or standard config paths; needs to be configured manually in `.env`.
 2. **ASAL Contact** — Website down; need alternative contact via CNES/ESA/academic network.
 3. **PlanetScope License** — Application pending; 2-4 week timeline.
 4. **Annotation Team** — Need 3 RS experts for Week 9-10 hallucination labeling.

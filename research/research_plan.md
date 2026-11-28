@@ -33,7 +33,7 @@
 
 ### Objectives
 - [ ] Inspect working directory and existing files
-- [ ] Audit Windows, Python, Git, OpenCode environments
+- [ ] Audit Windows, Python and Git environments
 - [ ] Check GPU/CUDA, RAM, storage
 - [ ] Investigate FreeLLMAPI installation and documentation
 - [ ] Identify available models and test connectivity
@@ -52,7 +52,6 @@
 - `research_plan.md` — This file
 
 ### Risks
-- OpenCode not installed → Need to install/configure
 - FreeLLMAPI not configured → Need GitHub URL and API key
 - No CUDA → CPU-only training (very slow)
 - ALSAT-2B data access unknown → May need substitute dataset
@@ -444,10 +443,9 @@
 
 ## Next Immediate Actions (Phase 0 Completion)
 
-1. [ ] Install OpenCode
-2. [ ] Identify FreeLLMAPI GitHub repository
-3. [ ] Configure FreeLLMAPI API key
-4. [ ] Test model connectivity and tool-calling
+1. [ ] Identify FreeLLMAPI GitHub repository
+2. [ ] Configure FreeLLMAPI API key
+3. [ ] Test model connectivity and tool-calling
 5. [ ] Complete PHASE_0_REPORT.md
 6. [ ] Request approval to proceed to Phase 1
 

@@ -46,7 +46,7 @@ Each decision follows this format:
   - C: Direct API calls to commercial providers
 - **Decision**: FreeLLMAPI at `http://localhost:31415/v1`
 - **Rationale**: OpenAI-compatible API, runs locally, supports tool-calling, no cost
-- **Implications**: API key embedded in OpenCode desktop app; need to extract for scripts
+- **Implications**: API key must be provided in `.env` for scripts
 
 ### MD-003: Version Control — Git with Conventional Commits
 - **Date**: 2026-11-10

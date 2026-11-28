@@ -47,9 +47,9 @@ All four scripts committed (`scripts/make_*.py`). The gallery detail crop avoids
 | docs/api.md | docs/ | Full public API reference (package root, models, inference, data, evaluation, hallucination, utils) |
 | docs/reproducibility.md | docs/ | Rewritten — environment, determinism, data provenance, degradation, training config, eval protocol, commands, limits |
 | docs/limitations.md | docs/ | Data/model/evaluation/software/scope limits; what results do and don't support |
-| CHANGELOG.md | root | Unreleased + 1.0.2/1.0.1/1.0.0 entries |
+| CHANGELOG.md | root | Unreleased + 1.1.0/1.0.2/1.0.1/1.0.0 entries |
 | CONTRIBUTING.md | root | Setup, tests, style, layout, data/checkpoint rules, PR checklist, scope |
-| CITATION.cff | root | cff-version 1.2.0, author, version 1.0.2, MIT, repo/PyPI URLs |
+| CITATION.cff | root | cff-version 1.2.0, author, version 1.1.0, MIT, repo/PyPI URLs |
 
 ---
 
@@ -61,7 +61,7 @@ All four scripts committed (`scripts/make_*.py`). The gallery detail crop avoids
 | `src/edns/evaluation/metrics.py` | `compute_all_metrics` docstring/args order corrected (SR first, HR second). TUS keys noted as diagnostic placeholders (HR-vs-HR PSNR is infinite). |
 | `src/edns/inference/app.py` | Normalisation stats and default model config resolved from installed package before source-checkout fallback (pip-installed CLI works). |
 | `scripts/make_example_images.py` | Hard-coded absolute path removed (previously done). |
-| `pyproject.toml` | `Documentation` URL → `.../tree/main/docs`; version/keywords/authors/URLs/extras/package-data already at 1.0.2. |
+| `pyproject.toml` | `Documentation` URL → `.../tree/main/docs`; version/keywords/authors/URLs/extras/package-data now at 1.1.0. |
 | `setup.py` | Compatibility shim; metadata in `pyproject.toml`. |
 | `.gitignore` | Allows `docs/assets/` images to be tracked. |
 
@@ -73,10 +73,10 @@ All four scripts committed (`scripts/make_*.py`). The gallery detail crop avoids
 |---|---|---|
 | Python syntax | `python -m compileall -q src scripts tests` | ✅ OK |
 | Unit tests | `python -m pytest tests/ -q` | ✅ **246 passed in 26.97 s** |
-| Package version | `import edns; edns.__version__` | ✅ **1.0.2** |
+| Package version | `import edns; edns.__version__` | ✅ **1.1.0** |
 | Model params/shape | `EDSR()` on `[1,4,64,64]` | ✅ **1,518,764 params → `[1,4,256,256]`** |
-| Editable install | `pip install -e . --no-deps` | ✅ metadata version 1.0.2 |
-| Wheel build | `pip wheel . --no-deps` | ✅ `edns-1.0.2-py3-none-any.whl`; includes `edns/configs/models/edsr_small.yaml`, `edns/data/normalization_stats.json`, entry point `edns-sr = edns.inference.app:main` |
+| Editable install | `pip install -e . --no-deps` | ✅ metadata version 1.1.0 |
+| Wheel build | `pip wheel . --no-deps` | ✅ `edns-1.1.0-py3-none-any.whl`; includes `edns/configs/models/edsr_small.yaml`, `edns/data/normalization_stats.json`, entry point `edns-sr = edns.inference.app:main` |
 | CLI end-to-end | `edns-sr input.tif --hallucination --hr ref.tif --report r.json` (CPU, synthetic 256→1024) | ✅ **2.90 s**; GeoTIFF `EPSG:32631`, adjusted affine; report JSON valid |
 | `run_sr()` API end-to-end | Python API with `compute_hallucination=True` | ✅ output `(4,1024,1024)`; `summary.any_hallucination` bool; `details` has 4 categories |
 | Metrics API | `compute_all_metrics(sr, hr, scale=4)` | ✅ returns psnr/mse/mae/ssim/ergas/sam/sci/wavelet_hh_energy/glcm_entropy |

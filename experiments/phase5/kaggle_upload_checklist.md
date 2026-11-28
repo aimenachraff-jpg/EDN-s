@@ -54,5 +54,5 @@ usually faster. Either way the notebook reads the dataset at
 5. In-session comparison against the verified bicubic baseline
    (PSNR 37.59 dB — trained model must beat it for the pipeline to be sane)
 
-OpenCode progress widget: the upload happens in the browser, not a shell —
-the widget will not track it; check the Kaggle page for upload progress.
+Note: the upload runs in the browser, not a shell — check the Kaggle page
+for upload progress.

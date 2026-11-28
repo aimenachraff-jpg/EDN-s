@@ -110,7 +110,6 @@ MASTER2-A1/
 ├── AGENTS.md                  # Agent instructions, project rules, phase plan
 ├── README.md                  # 444-line narrative: setup, RQ table, hypothesis table
 ├── PROJECT_UPDATE.md          # Permanent development history log
-├── opencode.json              # Agent harness config (permissions reviewed §21)
 ├── .gitignore                 # Excludes data/, venv/, .git — see Issue #17
 ├── requirements.txt           # Pinned deps — see Issue #18 (drift)
 ├── requirements-cloud.txt     # Kaggle/GPU-variant deps
@@ -690,7 +689,7 @@ Permanent development history — the authoritative chronological record of phas
 
 ### 20.3 Dev/infra (indirect)
 
-`venv/` tooling, `opencode.json` (agent harness permissions — see §21 #21), `.env.example` conventions, git. LaTeX scaffolding exists for the thesis (`thesis/`) but is empty.
+`venv/` tooling, `.env.example` conventions, git. LaTeX scaffolding exists for the thesis (`thesis/`) but is empty.
 
 ### 20.4 Deliberately avoided (recorded decisions)
 
@@ -740,7 +739,6 @@ All items below were **verified by direct reading during this audit** (file:line
 | 18 | 🟠 | requirements pins ≠ venv actuals ≠ README table | `requirements.txt`, `README.md`, `venv/` | Commit a `pip freeze` lock file; update README |
 | 19 | 🟡 | Trainer quirks: stray mid-file `import numpy as np`; dead `with autocast(): pass`; SRDataset pairs files by sorted-glob order | `src/training/trainer.py` | Clean up; index-based pairing |
 | 20 | 🟡 | Stray German word "Aufnahme" in `spatial_buffers.py` `__main__` | `src/preprocessing/spatial_buffers.py` | Cosmetic cleanup |
-| 21 | 🟡 | `opencode.json` grants broad `"write": ["**"]` permissions | `opencode.json` | Narrow to project subpaths |
 
 **Priority order for the project owner:** #7 → #9 → #11 → #4 → #15 (all 🔴, all cheap fixes, all required before the first real experiment) → then 🟠 items before results are written into the thesis.
 

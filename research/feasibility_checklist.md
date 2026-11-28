@@ -156,7 +156,7 @@
 | 5 | Begin **Sentinel-2 download** for Algeria AOIs (priority) | Assistant | Week 2 (parallel) |
 | 6 | Implement **ALSAT-2B degradation model** unit tests | Assistant | Week 3 |
 | 7 | Draft **Chapter 2 (Literature Review)** from `literature_review.md` | Assistant | Week 3 |
-| 8 | Extract **FreeLLMAPI API key** from OpenCode desktop or configure `.env` | Assistant | Week 2 |
+| 8 | Configure **FreeLLMAPI API key** in `.env` | Assistant | Week 2 |
 
 ---
 

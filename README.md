@@ -8,7 +8,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch](https://img.shields.io/badge/pytorch-2.x-ee4c2c.svg)](https://pytorch.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-246%20passing-brightgreen.svg)](#validation)
+[![Tests](https://img.shields.io/badge/tests-266%20passing-brightgreen.svg)](#validation)
 
 EDN-S is a PyTorch implementation of an **EDSR-small** super-resolution model for
 four-band satellite imagery, packaged with the code needed to train it, reconstruct
@@ -90,7 +90,7 @@ reconstruction workflow, the evaluation suite, and the hallucination-detection t
 | Downstream task evaluation | Implemented and run | Fixed-backbone on EuroSAT (4,139 test patches) |
 | SwinIR-base / Real-ESRGAN | Code and configs present, **no completed runs** | `configs/models/` |
 | Real ALSAT-2B imagery | **Not available / not used** | All experiments use Sentinel-2 with simulated degradation |
-| Unit tests | 246 passing | `python -m pytest tests/ -q` |
+| Unit tests | 266 passing | `python -m pytest tests/ -q` |
 
 ---
 
@@ -600,7 +600,7 @@ EDN-s/
 │   ├── degradation/          ALSAT-2B degradation engine
 │   ├── downstream/           Downstream task framework
 │   └── evaluation/           Research metric implementation
-└── tests/                    246 unit tests
+└── tests/                    266 unit tests
 ```
 
 ### Two code trees
@@ -652,7 +652,7 @@ keep the shared behaviour consistent.
   hallucination detection.
 - **Environment:** Python 3.10, PyTorch 2.3 (local CPU) / 2.x (Kaggle).
 - **Result files:** every reported number is stored in `results/metrics/`.
-- **Tests:** `python -m pytest tests/ -q` → 246 passed.
+- **Tests:** `python -m pytest tests/ -q` → 266 passed.
 
 A fuller provenance note, including dataset counts and degradation parameters, is in
 [`docs/reproducibility.md`](docs/reproducibility.md). The repository audit is in
@@ -720,10 +720,10 @@ The following commands were run in the repository before publication:
 
 ```bash
 python -m pytest tests/ -q
-# 246 passed, 1 warning in 36.30s
+# 266 passed, 6 warnings in 50.17s
 
 python -c "import edns; print(edns.__version__)"
-# 1.0.2
+# 1.1.0
 ```
 
 All code examples in this README use the public API signatures in

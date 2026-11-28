@@ -31,7 +31,6 @@
 - **Python**: 3.10.11
 - **PyTorch**: 2.3.0 (CPU only - no CUDA)
 - **Git**: 2.55.0
-- **OpenCode**: ✅ **RUNNING** (this session, desktop client)
 - **FreeLLMAPI**: ✅ **RUNNING** on `http://localhost:31415/v1` (OpenAI-compatible)
 - **GPU**: Intel Iris Xe Graphics (integrated, 2GB shared VRAM) - **NO DEDICATED GPU**
 - **RAM**: ~248 GB free on C: drive
@@ -47,7 +46,7 @@
 - **Server**: Running on `http://localhost:31415`
 - **Health**: `GET /health` → 200 OK
 - **API**: OpenAI-compatible at `/v1`
-- **Auth**: Bearer token required (API key in OpenCode config)
+- **Auth**: Bearer token required
 - **Routing**: `auto` model with fallback chain
 - **Tool-calling**: To be verified once authenticated
 - **Models**: To be listed via `/v1/models` with valid API key
@@ -57,7 +56,6 @@
 MASTER2-A1/
 ├── AGENTS.md
 ├── README.md
-├── opencode.json
 ├── .gitignore
 ├── .env.example
 ├── PHASE_0_REPORT.md
@@ -181,7 +179,7 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 - ✅ **Tiling:** 14,748 tiles (7,968 train / 2,712 val / 4,068 test), 1024×1024, overlap 128, float32, 100.15 GB; 24 tile-index CSVs verified
 - ✅ **Void-fill bug fixed:** no nodata tag in raw GeoTIFFs → rotated-granule voids were silent exact-0 fill; 14/87 train scenes affected (>5% void, up to 44%); fixed (all-4-band-zero → NaN), affected scenes re-tiled, indexes + stats regenerated. See `docs/phase_3_full_acquisition.md` §5.
 - ✅ **Normalization stats:** train-only, NaN-excluded, percentile 2–98 + mean/std (`data/metadata/sentinel2/normalization_stats.json`)
-- ✅ **Unit Tests:** All 246 tests passing (incl. 12 PROBA-V loader tests against the real archive, 16 normalization tests, 82 preprocessing tests)
+- ✅ **Unit Tests:** All 266 tests passing (incl. 12 PROBA-V loader tests against the real archive, 16 normalization tests, 82 preprocessing tests)
 
 **Phase 4 — Baseline Implementation:** M1–M3 COMPLETE (2026-11-15):
 - ✅ **M1 Pairs:** 149 Sim-ALSAT-2B ×4 pairs (119 train / 30 val) in `data/interim/pairs/` — HR = clean 10m tiles (nan==0.0 pools: 4,212 train / 1,060 val), LR = Wald degradation (`forward_ms_only`); verified shapes, finiteness, degradation sanity (diff 0.0288 vs naive resize). Commit `81f1ac0`
@@ -211,7 +209,6 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 - **Python:** 3.10.11
 - **PyTorch:** 2.3.0 (CPU only — no CUDA)
 - **Git:** 2.55.0
-- **OpenCode:** ✅ **RUNNING** (this session, desktop client)
 - **FreeLLMAPI:** ✅ **RUNNING** on `http://localhost:31415/v1` (OpenAI-compatible)
 - **GPU:** Intel Iris Xe Graphics (integrated, 2GB shared VRAM) - **NO DEDICATED GPU**
 - **RAM:** ~248 GB free on C: drive
@@ -227,7 +224,7 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 - **Server:** Running on `http://localhost:31415`
 - **Health:** `GET /health` → 200 OK
 - **API:** OpenAI-compatible at `/v1`
-- **Auth:** Bearer token required (API key in OpenCode config)
+- **Auth:** Bearer token required
 - **Routing:** `auto` model with fallback chain
 - **Tool-calling:** To be verified once authenticated
 - **Models:** To be listed via `/v1/models` with valid API key

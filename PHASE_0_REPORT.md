@@ -14,10 +14,8 @@
 
 | Original Finding | Verified Reality | Correction |
 |-----------------|------------------|------------|
-| OpenCode not installed | **OpenCode IS installed and running** | This session runs via OpenCode |
 | FreeLLMAPI not configured | **FreeLLMAPI running on localhost:31415** | Server active, requires API key auth |
 | No LLM provider configured | **OpenAI-compatible local API at port 31415** | Configured with auto-routing & fallbacks |
-| Need to install OpenCode | **Already operational** | No installation needed |
 | Need FreeLLMAPI GitHub URL | **Already deployed locally** | Not a separate GitHub repo to clone |
 
 ---
@@ -88,28 +86,6 @@ Architecture: x64 (AMD64)
 
 **Action Needed:** Initialize git repo in `MASTER2-A1/`
 
-### 2.4 OpenCode — VERIFIED RUNNING
-| Property | Value |
-|----------|-------|
-| Status | ✅ **RUNNING** (this session) |
-| Session ID | `ses_e3066ac28ffev0Vf7WsQiNsHHE` |
-| Client | `desktop` |
-| Embedded Web UI | Disabled |
-| Experimental File Watcher | Enabled |
-| Experimental Icon Discovery | Enabled |
-| Terminal Mode | Enabled |
-
-**Environment Variables Detected:**
-- `OPENCODE=1`
-- `OPENCODE_CLIENT=desktop`
-- `OPENCODE_DISABLE_EMBEDDED_WEB_UI=true`
-- `OPENCODE_EXPERIMENTAL_FILEWATCHER=true`
-- `OPENCODE_EXPERIMENTAL_ICON_DISCOVERY=true`
-- `OPENCODE_SESSION_ID=ses_e3066ac28ffev0Vf7WsQiNsHHE`
-- `OPENCODE_TERMINAL=1`
-
-**Config Location:** Not in standard paths (~/.opencode, ~/.config/opencode, AppData). Likely embedded in desktop app.
-
 ### 2.5 FreeLLMAPI — VERIFIED RUNNING
 | Property | Value |
 |----------|-------|
@@ -161,7 +137,6 @@ Architecture: x64 (AMD64)
 MASTER2-A1/
 ├── AGENTS.md                 ✅ Created (NEEDS UPDATE)
 ├── README.md                 ✅ Created
-├── opencode.json             ✅ Created (may need update for actual config)
 ├── .gitignore                ✅ Created
 ├── .env.example              ✅ Created
 ├── research/
@@ -193,7 +168,7 @@ MASTER2-A1/
 | # | Risk | Severity | Impact | Mitigation |
 |---|------|----------|--------|------------|
 | 1 | **No CUDA / CPU-only training** | 🟠 High | Training 10-100× slower | Use Google Colab (free T4), Kaggle (free P100/T4), RunPod (cheap), or Lambda Labs for actual training; local only for dev/debug |
-| 2 | **FreeLLMAPI API key unknown** | 🟡 Medium | Cannot query models via API | API key exists in OpenCode config; need to extract or configure in `.env` |
+| 2 | **FreeLLMAPI API key unknown** | 🟡 Medium | Cannot query models via API | API key needs to be provided in `.env` |
 | 3 | **ALSAT-2B data access unknown** | 🔴 Critical | Cannot proceed without data | Phase 1: investigate ASAL, CNES, ESA, commercial; identify substitutes |
 | 4 | **Windows PowerShell restrictions** | 🟡 Medium | `&&`, `||`, `2>nul` not working | Use separate commands; adapt scripts for PowerShell |
 | 5 | **No virtual environment** | 🟡 Medium | Dependency conflicts | Create `venv` in Phase 1 |
@@ -205,11 +180,10 @@ MASTER2-A1/
 
 | # | Decision | Options | Recommendation |
 |---|----------|---------|----------------|
-| 1 | **FreeLLMAPI API Key** | Extract from OpenCode config / Provide manually | Check OpenCode desktop app settings or provide key |
+| 1 | **FreeLLMAPI API Key** | Provide manually | Add the key to `.env` |
 | 2 | **Compute for training** | Colab (free) / Kaggle (free) / RunPod ($) / Local (CPU only) | **Kaggle first** — free GPU, persistent storage |
 | 3 | **ALSAT-2B data strategy** | Wait for ASAL access / Use substitute immediately | **Start substitute search in parallel** (Phase 1) |
 | 4 | **Baseline model selection** | Full models / Lightweight variants only | **Lightweight for CPU dev** — full on cloud |
-| 5 | **OpenCode config location** | Find config file / Use env vars | Not critical for Phase 1 |
 
 ---
 
@@ -223,21 +197,19 @@ MASTER2-A1/
 ✅ `research/feasibility_checklist.md` — Feasibility assessment  
 ✅ Python/PyTorch/Git verified working  
 ✅ Key scientific packages confirmed installed  
-✅ **OpenCode running** (this session)  
 ✅ **FreeLLMAPI server running** on localhost:31415  
 
 ---
 
 ## 7. What Remains to Configure
 
-⚠️ **FreeLLMAPI API key** — Need to extract from OpenCode or add to `.env`  
+⚠️ **FreeLLMAPI API key** — Add to `.env`  
 ❌ **Git repo** — Not initialized in `MASTER2-A1/`  
 ❌ **Python venv** — Not created  
 ❌ **Requirements.txt** — Not generated (will in Phase 1)  
 ❌ **ALSAT-2B data access** — Not investigated  
 ❌ **Cloud compute accounts** — Not set up  
 ⚠️ **AGENTS.md** — Needs update with correct infrastructure status  
-⚠️ **opencode.json** — May need update to match actual provider config  
 
 ---
 
@@ -289,7 +261,7 @@ MASTER2-A1/
 ## 11. Exact Next Steps
 
 ### Immediate (Before Phase 1)
-1. **Extract FreeLLMAPI API key** from OpenCode desktop app settings or configure in `.env`
+1. **Configure FreeLLMAPI API key** in `.env`
 2. **Test model connectivity** with valid API key
 3. **Verify tool-calling capability** with authenticated requests
 4. **Initialize git:** `cd MASTER2-A1 && git init && git add . && git commit -m "chore: initial project structure"`
@@ -309,10 +281,10 @@ MASTER2-A1/
 ## 12. Phase 1 Authorization
 
 **User has explicitly authorized Phase 1 to begin immediately.**  
-No further infrastructure setup required — OpenCode and FreeLLMAPI are operational.
+No further infrastructure setup required — FreeLLMAPI is operational.
 
 ---
 
 **Corrected Report Generated:** 2026-11-12  
-**Prepared by:** AI Research Assistant (OpenCode)  
+**Prepared by:** AI Research Assistant  
 **Status:** Phase 0 Complete — Proceeding to Phase 1

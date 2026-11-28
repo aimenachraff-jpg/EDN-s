@@ -10,7 +10,7 @@ This document is the permanent development history and handover guide for the MA
 |-------|-------|
 | **Latest commit** | Phase 4 M1–M3 batch (see §Phase 4 — Baseline Implementation below) |
 | **Current phase** | Phase 4 ✅ COMPLETE (2026-11-15) — Phase 5 approved, starts with Kaggle upload |
-| **Unit tests** | 246 / 246 passing |
+| **Unit tests** | 266 / 266 passing |
 | **Datasets ready** | PROBA-V (58,202 PNGs, MD5-verified) + Sentinel-2 (87/88 scenes, 67.86 GB) + 14,748 tiles (100.15 GB) + train-only normalization stats + 149 sim-×4 training pairs |
 | **Next milestone** | User completes ~72 GB browser upload to private Kaggle dataset (checklist in `experiments/phase5/`), then Phase 5 training (timing probe → pair precompute → EDSR-small 300 epochs) |
 | **Last update** | 2026-11-15 |
@@ -32,7 +32,6 @@ This document is the permanent development history and handover guide for the MA
    - PyTorch build is **CPU-only** (no CUDA, no NVIDIA GPU detected)
    - Integrated GPU: Intel Iris Xe Graphics, 2 GB shared VRAM
    - Git 2.55.0 configured (user: `aimenachraff-jpg`)
-   - OpenCode desktop client running (session ID: `ses_e3066ac28ffev0Vf7WsQiNsHHE`)
    - FreeLLMAPI server running on `http://localhost:31415` (health endpoint returns 200 OK; API requires Bearer token)
    - C: drive has ~248 GB free storage
 4. Created `.gitignore`, `.env.example`, initial `README.md`, `AGENTS.md`, `research/research_plan.md`
@@ -45,7 +44,7 @@ This document is the permanent development history and handover guide for the MA
 - Proceed to Phase 1 immediately (user authorized)
 
 ### Issues encountered and resolved
-- Initial PHASE_0_REPORT claimed OpenCode not installed and FreeLLMAPI not configured — both were actually running. Report was corrected after verification.
+- Initial PHASE_0_REPORT claimed the LLM tooling was not installed and FreeLLMAPI not configured — both were actually running. Report was corrected after verification.
 
 ---
 
@@ -413,7 +412,7 @@ References + Appendices
 ## File Inventory (Actual, as of 2026-11-13)
 
 ### Root level
-- `AGENTS.md`, `README.md`, `PHASE_0_REPORT.md`, `PROJECT_UPDATE.md`, `.gitignore`, `.env.example`, `opencode.json`
+- `AGENTS.md`, `README.md`, `PHASE_0_REPORT.md`, `PROJECT_UPDATE.md`, `.gitignore`, `.env.example`
 
 ### `research/` (16 files)
 - `final_research_questions.md`, `final_hypotheses.md`, `methodology.md`, `literature_review.md`, `paper_database.csv`, `paper_database.json`
@@ -727,5 +726,37 @@ is present. EDSR is better than bicubic but still loses ~54% of task accuracy.
 
 ### Artifacts
 - results/metrics/phase7_eurosat.json
-- scripts/_kaggle_phase7.py (self-contained Kaggle notebook)
+- scripts/kaggle_phase7_eurosat.py (self-contained Kaggle notebook)
 - src/downstream/{eurosat,classifier,semantic}.py + tests
+
+
+---
+
+## Release 1.1.0 (2026-11-28)
+
+### Package
+- edns 1.1.0 published to PyPI. New in the package: edns.hallucination.semantic
+  (semantic_drop, evaluate_predictions) and a new edns.downstream module
+  (SmallCNN, train_classifier, evaluate_classifier, predict_tensor), both
+  re-exported from the top-level namespace. Metrics are computed in NumPy, so no
+  scikit-learn dependency was added.
+- Version bumped to 1.1.0 in pyproject.toml, edns.__version__, CITATION.cff
+  (date-released 2026-11-28), README and docs.
+
+### Security
+- An access token had been hard-coded in the Kaggle push helpers and committed locally.
+  The commit was never pushed; history was rewritten so the token never reached the
+  remote, and the helpers now read credentials from KAGGLE_ACCESS_TOKEN,
+  ~/.kaggle/access_token or ~/.kaggle/kaggle.json via scripts/kaggle_auth.py.
+- Hard-coded C:\\Users\\... paths in scripts replaced with paths derived from __file__.
+
+### Repository hygiene
+- opencode.json untracked and gitignored; OpenCode references removed from tracked docs.
+- thesis/ un-ignored in .gitignore (the thesis is published with the repository).
+- Test count refreshed to 266 in the live docs (dated audit reports keep their
+  point-in-time counts).
+- master branch deleted after verifying it contained no commits missing from main;
+  main is the only branch.
+
+### Tag
+- v1.1.0 tagged and a GitHub release created from the changelog section.

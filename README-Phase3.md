@@ -93,7 +93,6 @@
 - [x] Python 3.10.11 environment
 - [x] PyTorch 2.3.0 (CPU-only)
 - [x] Git 2.55.0 with remote origin
-- [x] OpenCode session management
 - [x] FreeLLMAPI connectivity
 - [x] Planetary Computer STAC API access
 
