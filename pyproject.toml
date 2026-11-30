@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "edns"
-version = "1.1.0"
+version = "1.1.1"
 description = "A PyTorch-based implementation of deep learning methods for satellite image super-resolution, featuring model training, image reconstruction, and quantitative evaluation of spectral and spatial fidelity."
 readme = "README.md"
 license = {text = "MIT"}

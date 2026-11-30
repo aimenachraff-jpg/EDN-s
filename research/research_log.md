@@ -82,6 +82,7 @@
 ### Phase 9 — Thesis & release (2026-11-28)
 - [x] `thesis/main.pdf`, 24 pages, includes Phase 7
 - [x] `edns` 1.1.0 on PyPI; tag `v1.1.0` and GitHub release
+- [x] `edns` 1.1.1 docs-only patch on PyPI; tag `v1.1.1` and GitHub release (2026-11-30)
 - [x] 266 tests passing
 
 ---
@@ -125,7 +126,7 @@
 | SR model trained | EDSR-small | 24.86 dB vs 21.83 dB ✅ |
 | Hallucination evaluation | Phase 6 | 6.89% vs 13.03% ✅ |
 | Downstream evaluation | Phase 7 | HR 0.9778 / EDSR 0.4450 ✅ |
-| Package release | PyPI | `edns` 1.1.0 ✅ |
+| Package release | PyPI | `edns` 1.1.1 ✅ |
 
 ---
 

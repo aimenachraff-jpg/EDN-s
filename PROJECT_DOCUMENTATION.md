@@ -2,8 +2,8 @@
 
 > **Historical record.** This repository audit was generated on 2026-11-14 and is
 > kept as a point-in-time record. Findings below that have since been fixed are
-> recorded in `CHANGELOG.md` (1.1.0). Current status (2026-11-28): Phase 9 complete,
-> `edns` 1.1.0 released, 266 tests passing. See [README](README.md).
+> recorded in `CHANGELOG.md` (1.1.0). Current status (2026-11-30): Phase 9 complete,
+> `edns` 1.1.1 released, 266 tests passing. See [README](README.md).
 
 **Generated:** 2026-11-14 (read-only audit; the only file created is this document)
 **Audited repository:** `C:\Users\stream\Desktop\m2 pfe\MASTER2-A1\` (canonical; git branch `master`, HEAD `c39ccac`)
@@ -845,7 +845,7 @@ graph BT
 | Phase 6 — hallucination evaluation | ✅ complete | `docs/phase_6_hallucination.md` — 6.89% vs 13.03% |
 | Phase 7 — downstream evaluation | ✅ complete (classification only) | `results/metrics/phase7_eurosat.json` |
 | Phase 8 — statistics | ✅ complete | `results/metrics/phase8_statistical_analysis.json` |
-| Phase 9 — thesis & release | ✅ complete | `thesis/main.pdf` (24 pages); `edns` 1.1.0 |
+| Phase 9 — thesis & release | ✅ complete | `thesis/main.pdf` (24 pages); `edns` 1.1.1 |
 
 ---
 

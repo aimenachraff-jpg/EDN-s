@@ -2,7 +2,7 @@
 
 > **Historical record.** Phase 1 feasibility assessment (2026-11-12). PlanetScope was not
 > acquired; the final data used Sentinel-2 and PROBA-V. Current status (2026-11-28):
-> Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md).
+> Phase 9 complete, `edns` 1.1.1 released. See [README](../README.md).
 
 ## 1. Executive Summary
 

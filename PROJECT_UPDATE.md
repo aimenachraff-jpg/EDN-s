@@ -8,12 +8,12 @@ This document is the permanent development history and handover guide for the MA
 
 | Field | Value |
 |-------|-------|
-| **Latest commit** | Documentation refresh (2026-11-28); see `git log -1` |
-| **Current phase** | Phase 9 ✅ COMPLETE (2026-11-28) — `edns` 1.1.0 released |
+| **Latest commit** | Patch release 1.1.1 (2026-11-30); see `git log -1` |
+| **Current phase** | Phase 9 ✅ COMPLETE (2026-11-28) — `edns` 1.1.1 released |
 | **Unit tests** | 266 / 266 passing |
 | **Datasets ready** | PROBA-V (58,202 PNGs, MD5-verified) + Sentinel-2 (87/88 scenes, 67.86 GB) + 14,748 tiles (100.15 GB) + train-only normalization stats + 149 sim-×4 training pairs |
 | **Next milestone** | None required for the thesis; optional follow-ups: expert annotation study (H2), SwinIR/Real-ESRGAN, Kaggle token rotation |
-| **Last update** | 2026-11-28 |
+| **Last update** | 2026-11-30 |
 
 ---
 
@@ -785,3 +785,12 @@ one EDSR-small training run, one hallucination evaluation and one downstream
 classification task (EuroSAT-MS). Detection, segmentation and change detection were
 not run and are labelled as such. The research plan keeps its original schedule with
 an execution note giving the actual completion dates.
+
+## Patch release 1.1.1 (2026-11-30)
+
+PyPI's 1.1.0 long description still said semantic detection "was not trained" and listed
+it as future work. Because PyPI does not allow editing an existing release, a
+documentation-only patch was published: the version was bumped to 1.1.1 in
+`pyproject.toml`, `edns.__version__`, `CITATION.cff` and the package version assertion
+test, the wheel/sdist were rebuilt, tag `v1.1.1` was created and a GitHub release was
+made. No runtime behaviour changed.

@@ -6,7 +6,7 @@ frozen historical record. No stale phase claims, no placeholder status, no inven
 ## Policy
 
 - **Live docs** (README, AGENTS, docs/, research/) describe the project as of 2026-11-28:
-  Phase 9 complete, `edns` 1.1.0, 266 tests.
+  Phase 9 complete, `edns` 1.1.1, 266 tests.
 - **Phase reports** keep their original content and get a one-line historical banner.
   Rewriting them would falsify the record; the banner prevents misreading.
 - **Root-level phase-3/phase-2 reports** move to `docs/archive/` so the repository root

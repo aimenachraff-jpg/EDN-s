@@ -6,13 +6,21 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-11-30
+
+Documentation-only patch. PyPI's 1.1.0 long description still described semantic
+evaluation as future work; this release syncs the published README with the repository.
+No runtime behaviour changed.
+
 ### Changed
 
 - Documentation refresh (2026-11-28): every Markdown file was re-audited after the
   1.1.0 release. Phase 0-3 status reports moved to `docs/archive/` with historical
   banners; live documents now describe the completed project (Phase 9, 266 tests,
-  `edns` 1.1.0). The experiment tracker lists only executed runs, and the research
+  `edns` 1.1.1). The experiment tracker lists only executed runs, and the research
   plan/log record the actual completion dates.
+- Version bumped to 1.1.1 in `pyproject.toml`, `edns.__version__`, `CITATION.cff` and the
+  package version assertion test.
 
 ## [1.1.0] - 2026-11-28
 

@@ -6,7 +6,9 @@
 > **Post-release addendum (2026-11-28).** The authorization constraint was lifted and
 > everything described here was published: `edns` 1.1.0 on PyPI, tag `v1.1.0` and a
 > GitHub release, repository description/homepage/topics set, and `master` deleted.
-> The report body is kept as the pre-release record.
+> The report body is kept as the pre-release record. A documentation-only patch,
+> `edns` 1.1.1, followed on 2026-11-30 to sync the PyPI long description with the
+> refreshed README; tag `v1.1.1` and a GitHub release were created for it.
 
 ---
 

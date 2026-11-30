@@ -1,7 +1,7 @@
 # MASTER2-A1 Research Plan
 
 > **Execution note (2026-11-28).** The schedule below was the initial plan. The project
-> finished early: all phases 0-9 are complete and `edns` 1.1.0 is released. The plan body
+> finished early: all phases 0-9 are complete and `edns` 1.1.1 is released. The plan body
 > is kept as the original planning record; do not read its checkboxes or status columns as
 > current status. See the root [README](../README.md) for the current state.
 

@@ -9,7 +9,7 @@ Author: Chekalil Aimene Charef Eddine
 License: MIT
 """
 
-__version__ = "1.1.0"
+__version__ = "1.1.1"
 __author__ = "Chekalil Aimene Charef Eddine"
 
 from .models import (

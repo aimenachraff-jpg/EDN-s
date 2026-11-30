@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BANNER = (
     "> **Historical record.** This Phase {phase} report was written on {date} and is kept\n"
     "> as a point-in-time record, not a description of the current project. Current status\n"
-    "> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README]({link}) for the\n"
+    "> (2026-11-30): Phase 9 complete, `edns` 1.1.1 released. See [README]({link}) for the\n"
     "> current state.\n"
 )
 
@@ -21,8 +21,8 @@ CUSTOM = {
     "PROJECT_DOCUMENTATION.md": (
         "> **Historical record.** This repository audit was generated on 2026-11-14 and is\n"
         "> kept as a point-in-time record. Findings below that have since been fixed are\n"
-        "> recorded in `CHANGELOG.md` (1.1.0). Current status (2026-11-28): Phase 9 complete,\n"
-        "> `edns` 1.1.0 released, 266 tests passing. See [README](README.md).\n"
+        "> recorded in `CHANGELOG.md` (1.1.0). Current status (2026-11-30): Phase 9 complete,\n"
+        "> `edns` 1.1.1 released, 266 tests passing. See [README](README.md).\n"
     ),
     "docs/repository_audit.md": (
         "> **Historical record.** This audit was generated on 2026-11-20 at revision\n"

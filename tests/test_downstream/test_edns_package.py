@@ -25,7 +25,7 @@ from edns import (
 
 
 def test_version_matches_release():
-    assert edns.__version__ == "1.1.0"
+    assert edns.__version__ == "1.1.1"
 
 
 def test_semantic_drop_exported_and_correct():

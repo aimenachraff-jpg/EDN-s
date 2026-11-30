@@ -738,7 +738,7 @@ python -m pytest tests/ -q
 # 266 passed, 6 warnings in 50.17s
 
 python -c "import edns; print(edns.__version__)"
-# 1.1.0
+# 1.1.1
 ```
 
 All code examples in this README use the public API signatures in

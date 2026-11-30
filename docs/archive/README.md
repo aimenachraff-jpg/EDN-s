@@ -4,7 +4,7 @@ Frozen records from earlier phases. They are kept for provenance, not as descrip
 the current project. Every file here carries a banner with the date it was written and a
 link back to the current documentation.
 
-Current status (2026-11-28): Phase 9 complete, `edns` 1.1.0 released on PyPI, 266 tests
+Current status (2026-11-30): Phase 9 complete, `edns` 1.1.1 released on PyPI, 266 tests
 passing. See the root [README](../../README.md).
 
 | File | Written | What it is |

@@ -193,7 +193,7 @@ compute:
 ### Config Versioning
 All YAML configs in `configs/` are tracked in Git. Each experiment run logs the Git SHA.
 
-Only the release tag `v1.1.0` exists. The per-phase tags in the table above were planned
+Release tags `v1.1.0` and `v1.1.1` exist. The per-phase tags in the table above were planned
 and were not created; phase completion is recorded in `PROJECT_UPDATE.md`.
 
 ```bash
