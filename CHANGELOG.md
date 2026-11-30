@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Documentation refresh (2026-11-28): every Markdown file was re-audited after the
+  1.1.0 release. Phase 0-3 status reports moved to `docs/archive/` with historical
+  banners; live documents now describe the completed project (Phase 9, 266 tests,
+  `edns` 1.1.0). The experiment tracker lists only executed runs, and the research
+  plan/log record the actual completion dates.
+
 ## [1.1.0] - 2026-11-28
 
 Phase 7 (downstream/semantic hallucination) is complete and ships in the package, plus

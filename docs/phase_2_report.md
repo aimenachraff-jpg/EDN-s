@@ -1,5 +1,10 @@
 # Phase 2 Report: Research Questions & Methodology Finalization
 
+> **Historical record.** This Phase 2 report was written on 2026-11-12 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md) for the
+> current state.
+
 **Project**: MASTER2-A1 — Hallucination-Aware and Task-Driven Evaluation of Super-Resolution for ALSAT-2B Satellite Imagery  
 **Period**: Week 3-4 (Phase 2)  
 **Date**: 2026-11-12  

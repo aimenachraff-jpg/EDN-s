@@ -267,4 +267,4 @@ Models trained on synthetic degradation (bicubic) or Sensor A fail on real Senso
 
 ---
 
-*This literature review is based on 267 verified papers collected via reproducible arXiv API queries (see `paper_database.csv` and `collect_papers.py`). All arXiv IDs and titles are verifiable. Key 2026 papers accessed via arXiv API on 2025-11-12.*
+*This literature review is based on 267 verified papers collected via reproducible arXiv API queries (see `paper_database.csv` and `collect_papers.py`). All arXiv IDs and titles are verifiable. Key 2026 papers accessed via arXiv API on 2026-11-12.*

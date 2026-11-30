@@ -1,5 +1,10 @@
 # PHASE 0 REPORT: Infrastructure & Environment Audit — CORRECTED
 
+> **Historical record.** This Phase 0 report was written on 2026-11-12 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../../README.md) for the
+> current state.
+
 **Project:** MASTER2-A1 — Hallucination-Aware Super-Resolution Evaluation for ALSAT-2B  
 **Date:** 2026-11-12  
 **Phase:** 0 — Infrastructure & Environment Audit  

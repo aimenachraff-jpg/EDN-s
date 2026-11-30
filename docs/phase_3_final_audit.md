@@ -1,5 +1,10 @@
 # Phase 3 Final Audit Report — Pre-Acquisition Implementation Complete
 
+> **Historical record.** This Phase 3 report was written on 2026-11-13 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md) for the
+> current state.
+
 **Date:** 2026-11-13  
 **Commit:** ea608c4 (synced to origin/master)  
 **Status:** ✅ Ready for Supervisor Approval

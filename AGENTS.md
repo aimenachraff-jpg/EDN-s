@@ -29,7 +29,7 @@
 ## Technical Stack
 - **OS**: Windows 10/11
 - **Python**: 3.10.11
-- **PyTorch**: 2.3.0 (CPU only - no CUDA)
+- **PyTorch**: 2.3.0 local (CPU only - no CUDA); PyTorch 2.6 on Kaggle T4 for training
 - **Git**: 2.55.0
 - **FreeLLMAPI**: ✅ **RUNNING** on `http://localhost:31415/v1` (OpenAI-compatible)
 - **GPU**: Intel Iris Xe Graphics (integrated, 2GB shared VRAM) - **NO DEDICATED GPU**
@@ -58,7 +58,6 @@ MASTER2-A1/
 ├── README.md
 ├── .gitignore
 ├── .env.example
-├── PHASE_0_REPORT.md
 ├── research/
 │   ├── research_question.md
 │   ├── research_gap.md
@@ -81,6 +80,7 @@ MASTER2-A1/
 │   ├── splits/
 │   └── metadata/
 ├── src/
+│   ├── edns/               # installable package (models, inference, evaluation, hallucination, downstream)
 │   ├── data/
 │   ├── preprocessing/
 │   ├── degradation/
@@ -111,26 +111,36 @@ MASTER2-A1/
 │   ├── figures/
 │   ├── references.bib
 │   ├── appendices/
-│   └── final.pdf
+│   └── main.pdf
 └── docs/
+    ├── api.md
+    ├── architecture.md
+    ├── dataset.md
+    ├── evaluation.md
     ├── installation.md
+    ├── limitations.md
     ├── methodology_decisions.md
     ├── experiment_tracking.md
+    ├── quickstart.md
     ├── reproducibility.md
-    ├── limitations.md
-    └── phase_1_report.md
+    ├── training.md
+    ├── thesis_outline.md
+    ├── archive/            # frozen Phase 0-3 status reports
+    ├── phase_1_report.md
+    ├── phase_2_report.md
+    ├── phase_3_data_acquisition.md
+    ├── phase_3_full_acquisition.md
+    ├── phase_4_baseline.md
+    ├── phase_5_sr_experiments.md
+    └── phase_6_hallucination.md
 ```
 
 ## Phase Workflow
 - **Phase 0**: Infrastructure & Environment Audit ✅ **COMPLETE** (2026-11-12)
 - **Phase 1**: Literature Review & Research Feasibility ✅ **COMPLETE** (2026-11-13)
 - **Phase 2**: Research Questions & Methodology ✅ **COMPLETE** (2026-11-12/13)
-## Phase Workflow
-- **Phase 0**: Infrastructure & Environment Audit ✅ **COMPLETE** (2026-11-12)
-- **Phase 1**: Literature Review & Research Feasibility ✅ **COMPLETE** (2026-11-13)
-- **Phase 2**: Research Questions & Methodology ✅ **COMPLETE** (2026-11-12/13)
 - **Phase 3**: Dataset Acquisition & Preparation ✅ **COMPLETE** (2026-11-15; full acquisition approved 2026-11-14)
-- **Phase 4**: Baseline Implementation ✅ **COMPLETE** (2026-11-15; M4 draft + user approvals recorded; execution starts with the Kaggle upload)
+- **Phase 4**: Baseline Implementation ✅ **COMPLETE** (2026-11-15; M1–M4 complete, Kaggle upload and training executed)
 - **Phase 5**: Super-Resolution Experiments ✅ **COMPLETE** (2026-11-18)
 - **Phase 6**: Hallucination-Aware Evaluation ✅ **COMPLETE** (2026-11-18)
 - **Phase 7**: Downstream Task Evaluation ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
@@ -181,18 +191,18 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 - ✅ **Normalization stats:** train-only, NaN-excluded, percentile 2–98 + mean/std (`data/metadata/sentinel2/normalization_stats.json`)
 - ✅ **Unit Tests:** All 266 tests passing (incl. 12 PROBA-V loader tests against the real archive, 16 normalization tests, 82 preprocessing tests)
 
-**Phase 4 — Baseline Implementation:** M1–M3 COMPLETE (2026-11-15):
+**Phase 4 — Baseline Implementation:** M1–M4 COMPLETE (2026-11-15):
 - ✅ **M1 Pairs:** 149 Sim-ALSAT-2B ×4 pairs (119 train / 30 val) in `data/interim/pairs/` — HR = clean 10m tiles (nan==0.0 pools: 4,212 train / 1,060 val), LR = Wald degradation (`forward_ms_only`); verified shapes, finiteness, degradation sanity (diff 0.0288 vs naive resize). Commit `81f1ac0`
 - ✅ **M2 Bicubic baseline:** first real numbers — `results/metrics/baseline_bicubic.json`: PSNR 37.59 dB (std 6.97), SSIM 0.899, SAM 0.0204, ERGAS 0.0311, wavelet HH ≈ 0 (TUS rationale). 30 val pairs, 40.3 s
 - ✅ **M3 Smoke train:** EDSR-tiny (0.160M params) CPU train 12 s → checkpoint save/reload roundtrip → full-tile eval 23.32 dB. Found+fixed real checkpoint-load bug in `load_model_from_checkpoint` (explicit config was ignored; commit `b564900`, regression test added, 11 inference tests)
-- ⏳ **M4:** ✅ DONE — draft `experiments/phase5/phase5_notebook_draft.py` + upload checklist; **user approvals received 2026-11-15** (upload ~72 GB train+val tiles; EDSR-small first, GPU 1 idle; 20m bands deferred). Commit `25dab66`
+- ✅ **M4:** DONE — draft `experiments/phase5/phase5_notebook_draft.py` + upload checklist; **user approvals received 2026-11-15** (upload ~72 GB train+val tiles; EDSR-small first, GPU 1 idle; 20m bands deferred). Commit `25dab66`
 - Deferred: S2 ×2 native track (20m bands not acquired — approval-gated Phase 5 download); PROBA-V MISR pairs (needs MISR dataset class)
 
 **Phase 5 — Super-Resolution Experiments:** ✅ COMPLETE (2026-11-18): EDSR-small 24.86 dB vs bicubic 21.83 dB (+3.03 dB) on Kaggle 2× T4; best checkpoint + metrics saved locally.
 
 **Phase 6 — Hallucination-Aware Evaluation:** ✅ COMPLETE (2026-11-18): 1,742 clean test tiles; EDSR hallucination 6.89% vs bicubic 13.03%.
 
-**Phase 7 — Downstream Task Evaluation:** ⏳ ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
+**Phase 7 — Downstream Task Evaluation:** ✅ **COMPLETE** (2026-11-28): EuroSAT-MS fixed-backbone, classifier val acc 0.976, HR 0.978 / bicubic 0.376 / EDSR 0.445 on 4,139 test patches; semantic hallucination detected for both SR methods (61.5% / 54.5% relative drop). Results: `results/metrics/phase7_eurosat.json`.
 
 **Phase 8 — Statistical Analysis & Discussion:** ✅ COMPLETE (2026-11-18): Cohen's d 6.19, McNemar p<0.001 for textural/spectral.
 
@@ -201,30 +211,3 @@ Whenever a project milestone is completed, the agent **must** perform the follow
 **Hardware:** Intel Iris Xe Graphics (integrated, 2GB shared VRAM) — **NO DEDICATED GPU**
 
 **Methodology Note:** Evaluation metrics now comprehensive with compute_all_metrics convenience function handling both 2D and 3D inputs, with proper handling of PSNR/TUS edge cases for identical images.
-
----
-
-## Technical Stack
-- **OS:** Windows 10/11
-- **Python:** 3.10.11
-- **PyTorch:** 2.3.0 (CPU only — no CUDA)
-- **Git:** 2.55.0
-- **FreeLLMAPI:** ✅ **RUNNING** on `http://localhost:31415/v1` (OpenAI-compatible)
-- **GPU:** Intel Iris Xe Graphics (integrated, 2GB shared VRAM) - **NO DEDICATED GPU**
-- **RAM:** ~248 GB free on C: drive
-- **Storage:** ~248 GB free
-
-## Hardware Constraints
-- **No NVIDIA GPU / No CUDA** — All PyTorch training runs on CPU
-- **Integrated graphics only** — Intel Iris Xe (2GB shared)
-- **Training will be SLOW on CPU** — Must select tiny models, small batches, few epochs for local dev
-- **Cloud GPU required for actual training** (Kaggle recommended: 2× T4 16 GB free tier, ~30 h/week)
-
-## FreeLLMAPI Status (Verified)
-- **Server:** Running on `http://localhost:31415`
-- **Health:** `GET /health` → 200 OK
-- **API:** OpenAI-compatible at `/v1`
-- **Auth:** Bearer token required
-- **Routing:** `auto` model with fallback chain
-- **Tool-calling:** To be verified once authenticated
-- **Models:** To be listed via `/v1/models` with valid API key

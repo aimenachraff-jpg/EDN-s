@@ -125,6 +125,23 @@ print(report["fleiss_kappa"])
 
 No human annotation study was conducted for the reported results.
 
+### Semantic task-drop evaluation (Phase 7)
+
+A semantic hallucination is a patch the frozen task model gets right on the HR reference
+but wrong on the SR reconstruction. Phase 7 ran this for EuroSAT-MS 10-class
+classification with a 4-band SmallCNN on 4,139 test patches:
+
+| Model | Accuracy | Relative drop vs HR | Semantic hallucination rate |
+|---|---|---|---|
+| HR | 0.9778 | — | — |
+| Bicubic ×4 | 0.3762 | 61.5% | 60.5% |
+| EDSR-small | 0.4450 | 54.5% | 53.6% |
+
+Both SR methods exceed the 15% detection threshold. The EuroSAT experiment used an EDSR
+checkpoint trained on EuroSAT patches, not the Sentinel-2 checkpoint, and EuroSAT is L1C
+TOA reflectance while the main SR training data is L2A. Detection, segmentation and
+change detection were not run. Source: `results/metrics/phase7_eurosat.json`.
+
 ## Reproducing the reported evaluation
 
 ```bash
@@ -136,6 +153,9 @@ python scripts/phase6_hallucination.py
 
 # Statistical tests
 python scripts/phase8_statistical_analysis.py
+
+# Phase 7 downstream classification (Kaggle GPU notebook)
+python scripts/kaggle_phase7_eurosat.py
 ```
 
 Outputs are written to `results/metrics/`.
@@ -143,6 +163,7 @@ Outputs are written to `results/metrics/`.
 ## Limitations
 
 - Hallucination detection requires an HR reference.
-- Semantic detection requires a task model and was not evaluated.
+- Semantic detection requires a task model. Phase 7 ran it for EuroSAT-MS
+  classification only; detection, segmentation and change detection were not evaluated.
 - Structural detection can favour bicubic slightly (2 tiles vs 0 in the reported run).
 - The metric suite is not a substitute for a task-driven evaluation.

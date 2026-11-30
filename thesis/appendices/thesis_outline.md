@@ -1,7 +1,7 @@
 # Phase 9 — Thesis Outline & Key Results
 
-**Date:** 2026-11-18
-**Status:** Outline complete; ready for drafting
+**Date:** 2026-11-28
+**Status:** Thesis written — `thesis/main.pdf`, 24 pages
 
 ## Thesis Structure
 
@@ -43,7 +43,14 @@
 - Textural: 4.54% vs 9.82% (McNemar χ²=81.19, p<0.001)
 - Spectral: 2.53% vs 3.62% (McNemar χ²=17.05, p=3.6e-5)
 - Structural: 0.11% vs 0.00% (not significant, n=2)
-- Semantic: skipped (no task model)
+- Semantic: evaluated in Phase 7 (see below)
+
+#### 4.4 Phase 7 — Downstream (semantic) evaluation
+- EuroSAT-MS 10-class fixed-backbone classifier (4-band SmallCNN), 4,139 test patches
+- HR 0.9778; bicubic 0.3762 (61.5% relative drop); EDSR 0.4450 (54.5% relative drop)
+- Both SR methods detected as semantically hallucinating (>15% threshold)
+- Caveat: the EDSR checkpoint here was trained on EuroSAT patches, not the Sentinel-2
+  checkpoint; EuroSAT is L1C TOA reflectance
 
 ### 5. Results & Discussion
 
@@ -63,9 +70,16 @@
 - This contradicts the common assumption that better PSNR implies more hallucination
 - The learned model generates more plausible textures that are also more faithful
 
+#### 5.4 Downstream utility
+- Both SR methods lose most task accuracy relative to HR on EuroSAT-MS
+- EDSR retains more accuracy than bicubic (0.4450 vs 0.3762), but both exceed the 15%
+  semantic-hallucination threshold
+- Classification only; detection, segmentation and change detection were not run
+
 ### 6. Limitations
 - Single SR model (EDSR-small); SwinIR/Real-ESRGAN deferred to future work
-- Semantic hallucination not evaluated (no trained task model)
+- Semantic evaluation covers EuroSAT classification only; detection, segmentation and
+  change detection were not run
 - H2 (metric validation vs expert annotations) not performed (no labels)
 - ×2 native track (20m bands) deferred (bands not acquired)
 - S2 tile index nan_fraction metric misses some non-finite pixels (123 tiles excluded)
@@ -76,7 +90,10 @@
 - Hallucination-aware evaluation is essential: PSNR alone doesn't capture spectral/structural/textural fidelity
 - The detection framework (4 categories) is reusable for other SR methods
 
-## Key Figures Needed
+## Key Figures (generated)
+
+The thesis figures are in `thesis/figures/` (00–04); the documentation versions are in
+`docs/assets/`.
 
 1. PSNR/SSIM comparison bar chart (EDSR vs bicubic, 30 pairs)
 2. Hallucination rate by category (grouped bar: EDSR vs bicubic)
@@ -84,12 +101,13 @@
 4. NDVI comparison: SR vs HR (spectral hallucination example)
 5. Textural entropy distribution: EDSR vs bicubic vs HR
 
-## Key Tables Needed
+## Key Tables (generated)
 
 1. Dataset summary (AOIs, tiles, clean counts)
 2. Phase 5 eval metrics (PSNR, SSIM, MSE, MAE, ERGAS, SAM, SCI)
 3. Phase 6 hallucination rates (per category, with CI and McNemar p-values)
-4. Training config (EDSR-small hyperparameters)
+4. Phase 7 downstream accuracy (HR, bicubic, EDSR; relative drop)
+5. Training config (EDSR-small hyperparameters)
 
 ## Artifacts Available
 
@@ -97,6 +115,7 @@
 - `results/metrics/phase5_train_summary.json` — training summary
 - `results/metrics/phase6_hallucination.json` — aggregated hallucination summary
 - `results/metrics/phase6_per_tile.jsonl` — 1,742 per-tile records
+- `results/metrics/phase7_eurosat.json` — Phase 7 downstream classification
 - `results/metrics/phase8_statistical_analysis.json` — statistical tests (Cohen's d, McNemar, Wilson CIs, Mann-Whitney)
 - `experiments/checkpoints/edsr_small_phase5_best.pt` — trained model (18.3 MB)
 - `experiments/checkpoints/edsr_tiny_smoke/` — CPU smoke test checkpoint

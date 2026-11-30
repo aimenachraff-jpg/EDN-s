@@ -285,7 +285,7 @@
 
 ## 7. References (Verified)
 
-1. **ESA eoPortal ALSAT-2**: https://www.eoportal.org/satellite-missions/alsat-2 (accessed 2025-11-07)
+1. **ESA eoPortal ALSAT-2**: https://www.eoportal.org/satellite-missions/alsat-2 (accessed 2026-11-07)
 2. **Sentinel-2 User Guide**: https://sentinels.copernicus.eu/web/sentinel/user-guides/sentinel-2-msi
 3. **PROBA-V MISR Challenge**: https://kelvins.esa.int/proba-v-super-resolution/
 4. **Copernicus Data Space**: https://dataspace.copernicus.eu/

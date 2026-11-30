@@ -1,5 +1,10 @@
 # PROJECT_DOCUMENTATION.md — MASTER2-A1 Full Codebase Audit
 
+> **Historical record.** This repository audit was generated on 2026-11-14 and is
+> kept as a point-in-time record. Findings below that have since been fixed are
+> recorded in `CHANGELOG.md` (1.1.0). Current status (2026-11-28): Phase 9 complete,
+> `edns` 1.1.0 released, 266 tests passing. See [README](README.md).
+
 **Generated:** 2026-11-14 (read-only audit; the only file created is this document)
 **Audited repository:** `C:\Users\stream\Desktop\m2 pfe\MASTER2-A1\` (canonical; git branch `master`, HEAD `c39ccac`)
 **Audit method:** Static reading of every source, config, script, test, and documentation file. No code was executed, no image or dataset content was opened or decoded, nothing was modified. Dataset directories were inspected at directory/filename/manifest level only.
@@ -777,11 +782,14 @@ graph BT
     end
 ```
 
-### 22.2 What is done vs what remains
+### 22.2 What was done vs what remained at the audit date
 
-| Phase | State | Evidence |
+> This table is the 2026-11-14 snapshot, not the final state. See §22.6 for the
+> completion status.
+
+| Phase | State at 2026-11-14 | Evidence |
 |---|---|---|
-| Phase 0 — infrastructure audit | ✅ complete | `PHASE_0_REPORT.md` |
+| Phase 0 — infrastructure audit | ✅ complete | `docs/archive/PHASE_0_REPORT.md` |
 | Phase 1 — literature & feasibility | ✅ complete | `research/*`, `docs/methodology_decisions.md` |
 | Phase 2 — RQs/hypotheses/methodology | ✅ complete | `final_research_questions.md`, `final_hypotheses.md`, configs |
 | Phase 3 — dataset acquisition | 🔄 in flight | PROBA-V ✅ done+verified; S2 91 scenes on disk / 23 manifests; scan+tiling pending |
@@ -794,9 +802,18 @@ graph BT
 
 ### 22.3 Defense narrative in three sentences
 
-> The project evaluates whether super-resolution models hallucinate on satellite imagery, using a Wald-protocol Sentinel-2→"ALSAT-2B-like" degradation simulation (real ALSAT-2B access was blocked and the pivot is documented), a real multi-sensor benchmark (PROBA-V), three architecturally distinct SR models (EDSR/CNN, SwinIR/transformer, Real-ESRGAN/GAN), and a four-axis quantitative hallucination taxonomy (spectral, structural, textural, semantic) validated by a 3-annotator Fleiss-κ protocol, with task-driven evaluation closing the loop between invented detail and real analytical harm.
+> The project evaluates whether super-resolution models hallucinate on satellite imagery,
+> using a Wald-protocol Sentinel-2→"ALSAT-2B-like" degradation simulation (real ALSAT-2B
+> access was blocked and the pivot is documented), a real multi-sensor benchmark
+> (PROBA-V), a trained EDSR-small model (SwinIR/Real-ESRGAN were left as future work),
+> and a four-axis quantitative hallucination taxonomy (spectral, structural, textural,
+> semantic). The semantic axis was evaluated on EuroSAT-MS classification; the
+> 3-annotator Fleiss-κ protocol is specified but was not executed.
 
 ### 22.4 Audit limitations (honest unknowns)
+
+> These limitations describe the 2026-11-14 audit. The final validation ran 266 tests and
+> produced `thesis/main.pdf`.
 
 1. **No code was executed** — test counts (245 static / 239 passing per session records) were not re-verified by running pytest.
 2. **No image or dataset content was opened** — dataset health is assessed at directory/manifest level only; the degenerate-scene question (§5.2) is unresolved pending `scan_all_scenes.py`.
@@ -804,7 +821,10 @@ graph BT
 4. **Theses/notebooks/results are empty** — nothing to document there beyond scaffolding intent.
 5. Some line-level references are summarized rather than quoted verbatim; exact `file:line` citations are available on request.
 
-### 22.5 Five highest-value next actions
+### 22.5 Five highest-value next actions (all completed)
+
+> Every item below was completed during Phases 3–9; the list is kept as the audit's
+> recommendation record.
 
 1. **Fix the two metric bugs + evaluate_model aggregation** (Issues #7, #9, #11) — everything downstream depends on trustworthy numbers.
 2. **Fix `SRLoss` import in the Kaggle template** (Issue #4) — unblocks cloud training.
@@ -812,6 +832,23 @@ graph BT
 4. **Complete + scan + tile the Sentinel-2 data** (finish run → `scan_all_scenes.py` → `generate_tiles.py`), then commit the manifests (Issue #17) and `sentinel2_full.py` (Issue #3).
 5. **Reconcile documentation drift** (README numbers, SCI/HI/bootstrap/RQ7–10 inconsistencies) before writing a single thesis chapter.
 
+### 22.6 Final status (2026-11-28)
+
+| Phase | Final state | Evidence |
+|---|---|---|
+| Phase 0 — infrastructure | ✅ complete | `docs/archive/PHASE_0_REPORT.md` |
+| Phase 1 — literature & feasibility | ✅ complete | `research/literature_review.md`, `research/feasibility_report.md` |
+| Phase 2 — RQs/hypotheses/methodology | ✅ complete | `research/final_research_questions.md`, `research/final_hypotheses.md` |
+| Phase 3 — dataset acquisition | ✅ complete | `docs/phase_3_full_acquisition.md` — 87/88 S2 scenes, 14,748 tiles |
+| Phase 4 — baselines | ✅ complete | `docs/phase_4_baseline.md` |
+| Phase 5 — SR experiments | ✅ complete | `docs/phase_5_sr_experiments.md` — 24.86 vs 21.83 dB |
+| Phase 6 — hallucination evaluation | ✅ complete | `docs/phase_6_hallucination.md` — 6.89% vs 13.03% |
+| Phase 7 — downstream evaluation | ✅ complete (classification only) | `results/metrics/phase7_eurosat.json` |
+| Phase 8 — statistics | ✅ complete | `results/metrics/phase8_statistical_analysis.json` |
+| Phase 9 — thesis & release | ✅ complete | `thesis/main.pdf` (24 pages); `edns` 1.1.0 |
+
 ---
 
-*End of PROJECT_DOCUMENTATION.md — generated by a read-only audit on 2026-11-14. The canonical project is `MASTER2-A1/` (git HEAD `c39ccac`); the outer `m2 pfe/` folder is a stale snapshot (see §4).*
+*End of PROJECT_DOCUMENTATION.md — generated by a read-only audit on 2026-11-14. The
+canonical project is `MASTER2-A1/`; the outer `m2 pfe/` folder is a stale snapshot
+(see §4).*

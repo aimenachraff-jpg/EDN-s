@@ -504,9 +504,10 @@ and reports four categories:
 | Semantic | Downstream task disagreement (requires a task model) |
 
 The detector also includes an annotation protocol, Fleiss’ κ computation and a metric
-validation helper for human-label studies. In the reported experiments, only spectral,
-structural and textural detection were run; semantic detection requires a task model that
-was not trained.
+validation helper for human-label studies. In the reported experiments, spectral,
+structural and textural detection were run on 1,742 clean test tiles. Semantic
+evaluation was added in Phase 7 with a frozen EuroSAT-MS classifier on 4,139 test
+patches (see [Results](#results)).
 
 ---
 
@@ -675,8 +676,9 @@ A fuller provenance note, including dataset counts and degradation parameters, i
 
 ## Future work
 
-- Evaluate semantic hallucination with a trained downstream task model.
-- Complete the downstream task benchmark (classification, segmentation, change detection).
+- Extend semantic evaluation to other downstream datasets and SR methods.
+- Extend the downstream benchmark to detection, segmentation and change detection
+  (EuroSAT-MS classification is complete).
 - Train and compare SwinIR-base and Real-ESRGAN under the same protocol.
 - Obtain real ALSAT-2B imagery and repeat the evaluation without simulation.
 - Run multiple seeds and report variance.

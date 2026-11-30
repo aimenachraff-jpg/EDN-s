@@ -2,7 +2,7 @@
 
 **Master 2 Thesis — Computer Science / Artificial Intelligence, Algeria**
 
-**Author:** [Student Name]
+**Author:** Chekalil Aimene Charef Eddine
 **Supervisor:** [Supervisor Name]
 **Date:** November 2026
 
@@ -27,7 +27,11 @@ full-tile evaluation, while simultaneously reducing the hallucination rate from
 Textural hallucinations, the dominant category, are halved (9.82% → 4.54%).
 These findings demonstrate that learned SR can improve both fidelity and
 faithfulness, challenging the assumption that higher PSNR implies more
-hallucination.
+hallucination. A fixed-backbone downstream evaluation on EuroSAT-MS
+classification (4,139 patches) shows that both SR methods lose most task
+accuracy relative to HR (bicubic 0.3762, EDSR 0.4450 vs HR 0.9778), confirming
+that semantic hallucinations remain a real limitation even when fidelity
+improves.
 
 **Keywords:** super-resolution, hallucination detection, satellite imagery,
 ALSAT-2B, Sentinel-2, EDSR, spectral fidelity, task-driven evaluation
@@ -239,7 +243,8 @@ bicubic [21.67, 21.99] (non-overlapping). p < 0.001.
 
 Applied `HallucinationDetector.detect_all` (spectral/structural/textural) to
 EDSR-small and bicubic SR outputs vs HR reference on 1,742 clean test tiles.
-Semantic detection skipped (no task model). Resume-safe per-tile JSONL.
+The semantic axis was evaluated separately in Phase 7 (Section 6.4). Resume-safe
+per-tile JSONL.
 
 ### 6.2 Results
 
@@ -262,6 +267,25 @@ hallucinations (6.89% vs 13.03%). This contradicts the common assumption that
 higher PSNR implies more hallucination — the learned model generates textures
 that are more plausible AND more faithful to the HR reference.
 
+### 6.4 Semantic Evaluation (Phase 7)
+
+A frozen 4-band SmallCNN scene classifier was trained on EuroSAT-MS HR patches
+(10 classes, 12 epochs, validation accuracy 0.9761), then applied to 4,139 test
+patches. A semantic hallucination is a patch classified correctly on HR but
+incorrectly on the SR reconstruction.
+
+| Model | Accuracy | Relative drop vs HR | Semantic hallucination rate |
+|---|---|---|---|
+| HR | 0.9778 | — | — |
+| Bicubic ×4 | 0.3762 | 61.5% | 60.5% |
+| EDSR-small | 0.4450 | 54.5% | 53.6% |
+
+Both SR methods exceed the 15% relative-drop threshold, so semantic hallucination
+is detected for both. EDSR retains more task accuracy than bicubic but still
+loses over half of the HR accuracy. Caveat: the EDSR checkpoint in this
+experiment was trained on EuroSAT patches, not the Sentinel-2 checkpoint, and
+EuroSAT is L1C TOA reflectance while the main SR data is L2A.
+
 ---
 
 ## 7. Discussion
@@ -282,16 +306,17 @@ that are more plausible AND more faithful to the HR reference.
 
 ### 7.3 Limitations
 - Single SR model (EDSR-small); SwinIR/Real-ESRGAN deferred
-- Semantic detection not evaluated (no trained task model)
+- Semantic evaluation covers EuroSAT classification only; detection, segmentation
+  and change detection were not run
 - H2 (metric validation vs expert annotations) not performed
 - ×2 native track (20m bands) deferred (bands not acquired)
 - S2 tile index `nan_fraction` metric misses some non-finite pixels (123 tiles excluded)
 - 81 of 1,823 clean test tiles skipped (missing or non-finite on read)
 
-### 7.4 Downstream Task Evaluation (Deferred)
-- `FixedBackboneEvaluator` implemented in `src/downstream/tasks.py`
-- Requires: labeled task data + trained task model on HR
-- Documented as future work if task-level impact is needed
+### 7.4 Downstream Task Evaluation (Phase 7)
+- Fixed-backbone EuroSAT-MS classification, 4,139 test patches (Section 6.4)
+- HR 0.9778; bicubic 0.3762; EDSR 0.4450; both SR methods semantically hallucinate
+- Detection, segmentation and change detection remain future work
 
 ---
 
@@ -310,9 +335,9 @@ PSNR alone, revealing that:
    both lower distortion AND fewer hallucinations.
 
 The detection framework and evaluator are reusable for other SR methods and
-datasets. Future work includes evaluating SwinIR/Real-ESRGAN, training task
-models for semantic hallucination detection, and validating metrics against
-expert annotations (H2).
+datasets. Future work includes evaluating SwinIR/Real-ESRGAN, extending the
+downstream evaluation to detection, segmentation and change detection, and
+validating metrics against expert annotations (H2).
 
 ---
 
@@ -342,10 +367,11 @@ expert annotations (H2).
 | Phase 5 train summary | `results/metrics/phase5_train_summary.json` | 87 B |
 | Phase 6 per-tile records | `results/metrics/phase6_per_tile.jsonl` | 1.6 MB |
 | Phase 6 aggregated summary | `results/metrics/phase6_hallucination.json` | 1.6 KB |
+| Phase 7 downstream metrics | `results/metrics/phase7_eurosat.json` | 697 B |
 | Phase 8 statistical analysis | `results/metrics/phase8_statistical_analysis.json` | ~15 KB |
 | Bicubic baseline | `results/metrics/baseline_bicubic.json` | 2.5 KB |
 | Smoke test results | `results/metrics/smoke_edsr_tiny.json` | 2.4 KB |
 | Training run output | Kaggle kernel `phase-5-edsr-small-x4-training-s2-sim-alsat-2b` (v2) | — |
 | Eval run output | Kaggle kernel `phase-5-edsr-small-eval-vs-bicubic` (v2) | — |
-<|end|> Tile dataset (verified) | Kaggle `s2-tiles-trainval` (v18, 78.16 GB, 10,697 files) | — |
+| Tile dataset (verified) | Kaggle `s2-tiles-trainval` (v18, 78.16 GB, 10,697 files) | — |
 | Code dataset | Kaggle `master2-a1-code` (80 KB) | — |

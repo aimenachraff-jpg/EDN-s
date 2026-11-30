@@ -1,5 +1,11 @@
 # ALSAT-2B Data Access Investigation
 
+> **Historical record.** This investigation was written in Phase 1 (2026-11-12) and is
+> kept as a point-in-time record. ASAL access remained unavailable; the project used
+> Sentinel-2 as the substitute, as documented in `research/dataset_comparison.md`.
+> Current status (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See
+> [README](../README.md).
+
 ## Executive Summary
 **Status**: BLOCKED - ASAL website inaccessible, no public data portal found.
 **Action Required**: Institutional contact via ASAL, CNES, or ESA channels.

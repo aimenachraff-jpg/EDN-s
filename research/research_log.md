@@ -1,6 +1,6 @@
 # Research Log — MASTER2-A1
 
-## Phase 0: Infrastructure Audit (Corrected) — 2025-11-11
+## Phase 0: Infrastructure Audit (Corrected) — 2026-11-12
 - [x] Project directory structure created (38 directories)
 - [x] Python 3.10.11, PyTorch 2.3.0+cpu, Git 2.55.0 verified
 - [x] FreeLLMAPI server healthy on `http://localhost:31415` (health=200)
@@ -9,7 +9,7 @@
 - [x] AGENTS.md, README.md, .gitignore, .env.example, PHASE_0_REPORT.md created
 - [x] ALSAT-2B specs verified from ESA eoPortal (authoritative)
 
-## Phase 1: Literature Review & Feasibility — 2025-11-12
+## Phase 1: Literature Review & Feasibility — 2026-11-12
 
 ### Morning: Paper Collection
 - [x] Built reproducible arXiv collector (`research/collect_papers.py`)
@@ -46,31 +46,43 @@
 
 ---
 
-## Pending / Next Actions (Week 2-3)
+## Execution Summary (Phases 2–9, 2026-11-12 → 2026-11-28)
 
-### Immediate (This Week)
-- [ ] Apply for PlanetScope academic license
-- [ ] Recruit 3 annotators for hallucination labeling (Week 9-10)
-- [ ] Set up MLflow tracking (local Docker)
-- [ ] Begin Sentinel-2 download for Algeria AOIs (priority)
-- [ ] Draft Chapter 2 (Literature Review) from `literature_review.md`
+### Phase 2 — Research questions & methodology (2026-11-12)
+- [x] Finalized research questions, hypotheses and experimental protocol
+- [x] Froze the hallucination taxonomy and the fixed-backbone downstream protocol (MD-207)
 
-### Phase 2 (Week 3): Research Questions & Methodology
-- [ ] Finalize research questions from hypotheses
-- [ ] Refine methodology with supervisor input
-- [ ] Define exact evaluation protocols
-- [ ] Begin S2 data download pipeline implementation
+### Phase 3 — Dataset acquisition (2026-11-15)
+- [x] PROBA-V: 1,450 imgsets, 58,202 PNGs, MD5 verified
+- [x] Sentinel-2: 87/88 scenes, 67.86 GB, 8 AOIs
+- [x] Tiling: 14,748 tiles (7,968 train / 2,712 val / 4,068 test), 100.15 GB
+- [x] Train-only normalization stats; void-fill bug found and fixed
 
-### Phase 3 (Week 4-5): Dataset Acquisition & Prep
-- [ ] Complete S2 download for all 8 AOIs
-- [ ] Load PROBA-V MISR
-- [ ] Implement ALSAT-2B degradation model
-- [ ] **Decision Gate**: ALSAT-2B access status
+### Phase 4 — Baseline (2026-11-15)
+- [x] 149 Wald ×4 pairs; bicubic PSNR 37.59 dB
+- [x] EDSR-tiny CPU smoke train + checkpoint roundtrip
 
-### Phase 4 (Week 6-7): Baseline Implementation
-- [ ] Implement model wrappers (EDSR-small, Tiny SwinIR)
-- [ ] Training pipeline with Hydra/MLflow
-- [ ] Smoke test on CPU, validate on Kaggle
+### Phase 5 — SR experiments (2026-11-18)
+- [x] EDSR-small trained on Kaggle 2×T4: 300 epochs, 6.82 h
+- [x] Full-tile eval: 24.86 dB vs bicubic 21.83 dB (+3.03 dB), 30 val pairs
+
+### Phase 6 — Hallucination evaluation (2026-11-18)
+- [x] 1,742 clean test tiles: 6.89% vs 13.03% any-hallucination
+- [x] Textural 4.54% vs 9.82%; spectral 2.53% vs 3.62%
+
+### Phase 7 — Downstream semantic evaluation (2026-11-28)
+- [x] EuroSAT-MS 10-class SmallCNN, val acc 0.9761, 4,139 test patches
+- [x] HR 0.9778; bicubic 0.3762 (61.5% drop); EDSR 0.4450 (54.5% drop)
+- [x] Both SR methods flagged as semantically hallucinating (>15%)
+- [x] Detection, segmentation and change detection not run
+
+### Phase 8 — Statistical analysis (2026-11-18)
+- [x] Cohen's d 6.19; McNemar p<0.001 for textural/spectral
+
+### Phase 9 — Thesis & release (2026-11-28)
+- [x] `thesis/main.pdf`, 24 pages, includes Phase 7
+- [x] `edns` 1.1.0 on PyPI; tag `v1.1.0` and GitHub release
+- [x] 266 tests passing
 
 ---
 
@@ -78,23 +90,23 @@
 
 | Date | Decision | Rationale | Document |
 |------|----------|-----------|----------|
-| 2025-11-11 | Use FreeLLMAPI local server | Running, healthy, OpenAI-compatible | PHASE_0_REPORT.md |
-| 2025-11-11 | CPU-only local dev, cloud GPU for training | No NVIDIA GPU; Intel Iris Xe only | AGENTS.md |
-| 2025-11-12 | Sentinel-2 as primary ALSAT-2B substitute | Spectral match, open access, benchmarks | dataset_comparison.md |
-| 2025-11-12 | PROBA-V MISR as MISR benchmark | Only established benchmark, 50+ papers | dataset_investigation.md |
-| 2025-11-12 | 3 core model families (EDSR, SwinIR, Real-ESRGAN) | CPU-testable, GPU-trainable, diverse | model_comparison.md |
-| 2025-11-12 | 4-week ALSAT-2B access gate | Real data unlikely; substitute ready | alsat2b_access.md |
-| 2025-11-12 | Hallucination taxonomy: 4 categories | Spectral, structural, textural, semantic | hypotheses.md (H2) |
-| 2025-11-12 | Task-driven evaluation: fixed-backbone protocol | Standard in GeoSR-Bench, measures inherent quality | methodology.md |
+| 2026-11-12 | Use FreeLLMAPI local server | Running, healthy, OpenAI-compatible | PHASE_0_REPORT.md |
+| 2026-11-12 | CPU-only local dev, cloud GPU for training | No NVIDIA GPU; Intel Iris Xe only | AGENTS.md |
+| 2026-11-12 | Sentinel-2 as primary ALSAT-2B substitute | Spectral match, open access, benchmarks | dataset_comparison.md |
+| 2026-11-12 | PROBA-V MISR as MISR benchmark | Only established benchmark, 50+ papers | dataset_investigation.md |
+| 2026-11-12 | 3 core model families (EDSR, SwinIR, Real-ESRGAN) | CPU-testable, GPU-trainable, diverse | model_comparison.md |
+| 2026-11-12 | 4-week ALSAT-2B access gate | Real data unlikely; substitute ready | alsat2b_access.md |
+| 2026-11-12 | Hallucination taxonomy: 4 categories | Spectral, structural, textural, semantic | hypotheses.md (H2) |
+| 2026-11-12 | Task-driven evaluation: fixed-backbone protocol | Standard in GeoSR-Bench, measures inherent quality | methodology.md |
 
 ---
 
 ## Open Questions / Blockers
 
-1. **FreeLLMAPI API Key** — Not in env vars or standard config paths; needs to be configured manually in `.env`.
-2. **ASAL Contact** — Website down; need alternative contact via CNES/ESA/academic network.
-3. **PlanetScope License** — Application pending; 2-4 week timeline.
-4. **Annotation Team** — Need 3 RS experts for Week 9-10 hallucination labeling.
+1. **Expert annotation study (H2)** — still not run; `AnnotationProtocol` is implemented.
+2. **SwinIR / Real-ESRGAN** — not trained; only EDSR-small was evaluated.
+3. **Downstream breadth** — detection, segmentation and change detection were not run.
+4. **Real ALSAT-2B data** — never acquired; all results use the Sentinel-2 substitute.
 
 ---
 
@@ -109,7 +121,12 @@
 | Hypotheses formulated | 5-10 | 10 (6 primary) ✅ |
 | Feasibility GO/NO-GO | GO | GO ✅ |
 | Phase 1 report | Complete | Complete ✅ |
+| Unit tests | All passing | 266/266 ✅ |
+| SR model trained | EDSR-small | 24.86 dB vs 21.83 dB ✅ |
+| Hallucination evaluation | Phase 6 | 6.89% vs 13.03% ✅ |
+| Downstream evaluation | Phase 7 | HR 0.9778 / EDSR 0.4450 ✅ |
+| Package release | PyPI | `edns` 1.1.0 ✅ |
 
 ---
 
-*Log updated: 2025-11-12 18:30*
+*Log updated: 2026-11-28*

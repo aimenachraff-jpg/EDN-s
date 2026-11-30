@@ -1,4 +1,9 @@
-# Supervisor Review Checklist — Phase 2 Complete
+# Supervisor Review Checklist — Phase 2 (historical)
+
+> **Historical record.** This Phase 2 report was written on 2026-11-12 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md) for the
+> current state.
 
 **Date:** 2026-11-12
 **Status:** Ready for Phase 3 approval

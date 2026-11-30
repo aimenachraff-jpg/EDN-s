@@ -1,4 +1,9 @@
-# MASTER2-A1 Phase 3 — Current Status Report
+# MASTER2-A1 Phase 3 — Status Report (historical)
+
+> **Historical record.** This Phase 3 report was written on 2026-11-13 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../../README.md) for the
+> current state.
 
 **Generated:** 2026-11-13  
 **Commit:** 5b34c08  

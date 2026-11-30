@@ -1,7 +1,12 @@
 # EDN-S — Final Review Report (Phase 9 documentation & validation pass)
 
-**Status:** All work complete, committed locally at `1503c71 "beta update"`. Working tree clean.
-**Nothing pushed, no release created, no GitHub settings modified** (per authorization constraint).
+**Status:** All work complete. This report describes the pre-release snapshot at
+`1503c71 "beta update"`.
+
+> **Post-release addendum (2026-11-28).** The authorization constraint was lifted and
+> everything described here was published: `edns` 1.1.0 on PyPI, tag `v1.1.0` and a
+> GitHub release, repository description/homepage/topics set, and `master` deleted.
+> The report body is kept as the pre-release record.
 
 ---
 

@@ -1,5 +1,10 @@
 # MASTER2-A1 Research Plan
 
+> **Execution note (2026-11-28).** The schedule below was the initial plan. The project
+> finished early: all phases 0-9 are complete and `edns` 1.1.0 is released. The plan body
+> is kept as the original planning record; do not read its checkboxes or status columns as
+> current status. See the root [README](../README.md) for the current state.
+
 ## Project Overview
 - **Thesis Title**: Hallucination-Aware and Task-Driven Evaluation of Super-Resolution Methods for ALSAT-2B Satellite Imagery
 - **Degree**: Master 2 Computer Science / AI
@@ -11,19 +16,20 @@
 
 ## Phase Timeline
 
-| Phase | Duration | Start | End | Status |
-|-------|----------|-------|-----|--------|
-| 0 | 1 week | 2026-11-12 | 2026-11-19 | 🔄 In Progress |
-| 1 | 3 weeks | 2026-11-19 | 2026-12-10 | ⏳ Pending |
-| 2 | 2 weeks | 2026-12-10 | 2026-12-24 | ⏳ Pending |
-| 3 | 3 weeks | 2026-12-24 | 2027-01-14 | ⏳ Pending |
-| 4 | 3 weeks | 2027-01-14 | 2027-02-04 | ⏳ Pending |
-| 5 | 4 weeks | 2027-02-04 | 2027-03-04 | ⏳ Pending |
-| 6 | 3 weeks | 2027-03-04 | 2027-03-25 | ⏳ Pending |
-| 7 | 3 weeks | 2027-03-25 | 2027-04-15 | ⏳ Pending |
-| 8 | 2 weeks | 2027-04-15 | 2027-04-29 | ⏳ Pending |
-| 9 | 3 weeks | 2027-04-29 | 2027-05-20 | ⏳ Pending |
-| **Buffer** | 2 weeks | 2027-05-20 | 2027-06-03 | ⏳ Pending |
+| Phase | Planned window | Actual completion |
+|---|---|---|
+| 0 | 2026-11-12 -> 2026-11-19 | 2026-11-12 |
+| 1 | 2026-11-19 -> 2026-12-10 | 2026-11-12 |
+| 2 | 2026-12-10 -> 2026-12-24 | 2026-11-12 |
+| 3 | 2026-12-24 -> 2027-01-14 | 2026-11-15 |
+| 4 | 2027-01-14 -> 2027-02-04 | 2026-11-15 |
+| 5 | 2027-02-04 -> 2027-03-04 | 2026-11-18 |
+| 6 | 2027-03-04 -> 2027-03-25 | 2026-11-18 |
+| 7 | 2027-03-25 -> 2027-04-15 | 2026-11-28 |
+| 8 | 2027-04-15 -> 2027-04-29 | 2026-11-18 |
+| 9 | 2027-04-29 -> 2027-05-20 | 2026-11-28 |
+
+**Actual duration**: 17 days (2026-11-12 to 2026-11-28), ahead of the 26-week plan.
 
 **Total**: ~26 weeks (~6 months) + buffer
 
@@ -42,10 +48,10 @@
 - [ ] Create project directory structure
 - [ ] Create AGENTS.md, README.md, research_plan.md
 - [ ] Create preliminary feasibility checklist
-- [ ] Produce PHASE_0_REPORT.md
+- [ ] Produce docs/archive/PHASE_0_REPORT.md
 
 ### Deliverables
-- `PHASE_0_REPORT.md` — Complete environment audit
+- `docs/archive/PHASE_0_REPORT.md` — Complete environment audit
 - Project structure initialized
 - `AGENTS.md` — Agent instructions
 - `README.md` — Project overview
@@ -192,7 +198,7 @@
 - [ ] Implement evaluation metrics
 - [ ] Set up experiment tracking
 
-### Selected Baselines (Tentative - Pending Literature Review)
+### Candidate Baselines (original shortlist)
 | Model | Type | Parameters | Source |
 |-------|------|------------|--------|
 | Bicubic | Interpolation | — | Baseline |
@@ -200,6 +206,9 @@
 | RCAN | CNN (Channel Attention) | ~15M | Zhang et al. 2018 |
 | SwinIR | Transformer (Swin) | ~12M | Liang et al. 2021 |
 | **Lightweight variants** | For CPU training | <1M each | Adapted |
+
+Executed: bicubic and EDSR-small. RCAN and SwinIR were not trained; the SwinIR attempt
+was abandoned after a CUDA OOM (see `PROJECT_UPDATE.md`).
 
 ### Training Infrastructure
 - **Config system**: YAML → Hydra/OmegaConf
@@ -230,13 +239,13 @@
 - [ ] Generate visual comparisons
 - [ ] Document all experiments
 
-### Experiment Matrix
+### Experiment Matrix (final status)
 | Model | Degradation | Scale | Metrics | Status |
 |-------|-------------|-------|---------|--------|
-| Bicubic | All | 4× | All | ⏳ |
-| EDSR | All | 4× | All | ⏳ |
-| RCAN | All | 4× | All | ⏳ |
-| SwinIR | All | 4× | All | ⏳ |
+| Bicubic | Wald | 4× | All | ✅ done |
+| EDSR-small | Wald | 4× | All | ✅ done (24.86 dB) |
+| RCAN | — | 4× | — | ❌ not run |
+| SwinIR | — | 4× | — | ❌ not run (OOM attempt) |
 
 ### Compute Strategy (CPU-only)
 - **Batch size**: 1-2
@@ -446,11 +455,11 @@
 1. [ ] Identify FreeLLMAPI GitHub repository
 2. [ ] Configure FreeLLMAPI API key
 3. [ ] Test model connectivity and tool-calling
-5. [ ] Complete PHASE_0_REPORT.md
+5. [ ] Complete docs/archive/PHASE_0_REPORT.md
 6. [ ] Request approval to proceed to Phase 1
 
 ---
 
 *Document version: 1.0*  
 *Created: 2026-11-12*  
-*Last updated: 2026-11-12*
+*Last updated: 2026-11-28*

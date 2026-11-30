@@ -1,5 +1,9 @@
 # Feasibility Report: Phase 1 Assessment
 
+> **Historical record.** Phase 1 feasibility assessment (2026-11-12). PlanetScope was not
+> acquired; the final data used Sentinel-2 and PROBA-V. Current status (2026-11-28):
+> Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md).
+
 ## 1. Executive Summary
 
 **Overall Feasibility**: **HIGH** — Core research can proceed with substitute datasets (Sentinel-2 + PROBA-V) and cloud GPU training. ALSAT-2B data access is a "nice to have" for validation, not a blocker.

@@ -2,7 +2,7 @@
 
 **Project**: MASTER2-A1 — Hallucination-Aware and Task-Driven Evaluation of Super-Resolution for ALSAT-2B Satellite Imagery  
 **Phase**: 2 — Research Questions & Methodology Finalization  
-**Date**: 2025-11-12  
+**Date**: 2026-11-12  
 **Status**: FROZEN FOR APPROVAL (with `final_research_questions.md`)
 
 ---
@@ -335,11 +335,28 @@ where wᵢⱼ = 2.0 if (i,j) ∈ {(Red,NIR), (Green,NIR), (Red,SWIR)} else 1.0
 | H9 | MISR structural hallucination ≥ SISR | Pending |
 | H10 | R² < 0.6 | Pending |
 
+### Execution status (2026-11-28)
+
+- **H1 (fidelity vs bicubic):** supported — EDSR-small +3.03 dB PSNR (24.86 vs 21.83).
+- **H2 (metric validation vs expert labels):** not run — no annotation study.
+- **H3 (SCI vs downstream utility):** not fully tested — only one downstream classification
+  task was run, so the correlation analysis was not possible.
+- **H4 (model-family ranking):** not tested — only EDSR-small was trained.
+- **H5–H10:** not tested — no multi-sensor, PROBA-V MISR, pan-sharpening or
+  compute-budget experiments were executed.
+
+These statuses are the final record. The "Pending" column above is the pre-registration
+snapshot from Phase 2.
+
 ---
 
 ## 7. Approval Required
 
 This document defines the finalized, prioritized hypotheses for Phase 2. **Human approval is required** before proceeding to freeze the experimental protocol.
+
+> **Status (2026-11-28):** the protocol was frozen and Phases 0–9 are complete. The
+> checkboxes below are kept as the original pre-registration request; the execution
+> status of each hypothesis is recorded in §6.
 
 **Please confirm**:
 - [ ] P0 hypotheses (H1-H6) are the core thesis claims

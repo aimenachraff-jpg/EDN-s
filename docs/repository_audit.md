@@ -1,5 +1,10 @@
 # EDN-S Repository Audit
 
+> **Historical record.** This audit was generated on 2026-11-20 at revision
+> `9957d24`. The version mismatch, stale `setup.py`, root-level clutter and
+> `master` branch it lists were fixed in 1.1.0 (2026-11-28); the counts below are
+> the audit snapshot, not current values. See [README](../README.md).
+
 **Date:** 2026-11-20  
 **Repository:** https://github.com/aimenachraff-jpg/EDN-s  
 **Audited revision:** `9957d24` (local `main` == `origin/main` == `origin/master`)  

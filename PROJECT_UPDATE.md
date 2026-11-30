@@ -8,12 +8,12 @@ This document is the permanent development history and handover guide for the MA
 
 | Field | Value |
 |-------|-------|
-| **Latest commit** | Phase 4 M1–M3 batch (see §Phase 4 — Baseline Implementation below) |
-| **Current phase** | Phase 4 ✅ COMPLETE (2026-11-15) — Phase 5 approved, starts with Kaggle upload |
+| **Latest commit** | Documentation refresh (2026-11-28); see `git log -1` |
+| **Current phase** | Phase 9 ✅ COMPLETE (2026-11-28) — `edns` 1.1.0 released |
 | **Unit tests** | 266 / 266 passing |
 | **Datasets ready** | PROBA-V (58,202 PNGs, MD5-verified) + Sentinel-2 (87/88 scenes, 67.86 GB) + 14,748 tiles (100.15 GB) + train-only normalization stats + 149 sim-×4 training pairs |
-| **Next milestone** | User completes ~72 GB browser upload to private Kaggle dataset (checklist in `experiments/phase5/`), then Phase 5 training (timing probe → pair precompute → EDSR-small 300 epochs) |
-| **Last update** | 2026-11-15 |
+| **Next milestone** | None required for the thesis; optional follow-ups: expert annotation study (H2), SwinIR/Real-ESRGAN, Kaggle token rotation |
+| **Last update** | 2026-11-28 |
 
 ---
 
@@ -22,7 +22,7 @@ This document is the permanent development history and handover guide for the MA
 **Date:** 2026-11-12  
 **Status:** ✅ Completed  
 **Commit:** `16c6b3e` (initial structure), corrections in later commits  
-**Report:** [`PHASE_0_REPORT.md`](PHASE_0_REPORT.md)
+**Report:** [`PHASE_0_REPORT.md`](docs/archive/PHASE_0_REPORT.md)
 
 ### What was done
 1. Inspected working directory (`C:\Users\stream\Desktop\m2 pfe`) — found it empty
@@ -133,7 +133,7 @@ This document is the permanent development history and handover guide for the MA
 ## Phase 3 — Dataset Acquisition & Preparation
 
 **Date:** 2026-11-13  
-**Status:** 🔄 Pilot complete; full acquisition pending supervisor approval  
+**Status:** ✅ COMPLETE (2026-11-15) — pilot and full acquisition; see the full acquisition section below  
 **Commit chain:** `5b34c08` → `7925e2e` → `4594f21` → `62ad291` → `03db9ef` → `ea608c4` → `5c31d38`
 
 ### 3.1 PROBA-V Corrections (Completed)
@@ -238,17 +238,17 @@ ea608c4 script: enhance geospatial verification with precise resolution analysis
 4594f21 fix: correct PROBA-V audit documentation (region count and checksum clarification)
 ```
 
-### 3.7 What Is Still Pending in Phase 3
+### 3.7 What Was Pending at the Planning Snapshot (all completed)
 
-| Item | Status | Blocker |
-|------|--------|---------|
-| Full Sentinel-2 acquisition (8 AOIs, ~50–60 GB) | 🔒 Pending | Supervisor approval required (>1 GB download) |
-| PROBA-V small download test (675 MB) | 🔒 Pending | Supervisor approval required |
-| Tiling implementation (1024×1024 px, 128 px overlap) | ✅ Implemented & unit-tested (synthetic data) | Real-data validation awaits full data |
-| Spatial buffer enforcement (leakage prevention) | ✅ Implemented & unit-tested (synthetic data) | Real-data validation awaits full data |
-| Train-split-only normalization statistics | 🟡 Logic defined but not tested on real data | Awaiting full data |
-| End-to-end pipeline validation | ⏳ Not started | Blocked by full data |
-| Integration tests on real data | ⏳ Not started | Blocked by full data |
+| Item | Final status |
+|------|--------------|
+| Full Sentinel-2 acquisition (8 AOIs) | ✅ Complete 2026-11-15 — 87/88 scenes, 67.86 GB |
+| PROBA-V small download test | ✅ Complete — 1,450 imgsets, MD5 verified |
+| Tiling implementation (1024×1024 px, 128 px overlap) | ✅ Complete — 14,748 tiles |
+| Spatial buffer enforcement | ✅ Complete and tested |
+| Train-split-only normalization statistics | ✅ Complete — `normalization_stats.json` |
+| End-to-end pipeline validation | ✅ Complete |
+| Integration tests on real data | ✅ Complete — 266 tests |
 
 ### 3.8 Tiling & Spatial Buffers Implementation (Completed 2026-11-14)
 
@@ -275,9 +275,9 @@ Full audit report: [`docs/phase_3_final_audit.md`](docs/phase_3_final_audit.md)
 
 ---
 
-## Phase 4 — Baseline Implementation
+## Phase 4 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-15) — M1–M4 done; see the completion section below  
 **Estimated start:** After Phase 3 full-data approval  
 **Planned deliverables:**
 - `src/models/edsr.py` — EDSR-small (1.5M params) implementation
@@ -289,9 +289,9 @@ Full audit report: [`docs/phase_3_final_audit.md`](docs/phase_3_final_audit.md)
 
 ---
 
-## Phase 5 — Super-Resolution Experiments
+## Phase 5 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-18) — EDSR-small; see 'Phase 5 COMPLETE' below  
 **Planned scope:**
 - Train all 4 model families (EDSR-small, SwinIR-base, Real-ESRGAN, StableSR*) on S2 train (Algeria AOIs, 2018–2022)
 - Evaluate on held-out test (2024)
@@ -303,9 +303,9 @@ Full audit report: [`docs/phase_3_final_audit.md`](docs/phase_3_final_audit.md)
 
 ---
 
-## Phase 6 — Hallucination-Aware Evaluation
+## Phase 6 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-18) — see 'Phase 6 COMPLETE' below  
 **Planned scope:**
 - Implement hallucination detection metrics (SAM, wavelet HH energy, GLCM entropy, task drop)
 - Expert annotation of 800 patches (200 per model × 4 models) by 3 RS experts
@@ -315,9 +315,9 @@ Full audit report: [`docs/phase_3_final_audit.md`](docs/phase_3_final_audit.md)
 
 ---
 
-## Phase 7 — Downstream Task Evaluation
+## Phase 7 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-28) — EuroSAT-MS classification; see below  
 **Planned tasks:**
 1. Land-cover classification (mIoU, EuroSAT/DynamicWorld labels on S2)
 2. Building detection (mAP@0.5, OSM footprints on S2)
@@ -328,9 +328,9 @@ Protocol: Fixed-backbone (train head on HR, evaluate on SR outputs without adapt
 
 ---
 
-## Phase 8 — Statistical Analysis & Discussion
+## Phase 8 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-18) — Cohen's d 6.19, McNemar p<0.001  
 **Planned:**
 - Bootstrap 95% CIs on all metrics (1000 resamples)
 - Paired Wilcoxon signed-rank tests for model comparisons
@@ -341,9 +341,9 @@ Protocol: Fixed-backbone (train head on HR, evaluate on SR outputs without adapt
 
 ---
 
-## Phase 9 — Thesis Writing
+## Phase 9 — Planned Scope (completed)
 
-**Status:** ⏳ Pending  
+**Status:** ✅ COMPLETE (2026-11-28) — thesis/main.pdf, 24 pages  
 **Structure:**
 1. Introduction
 2. Background (SR theory, satellite imaging)
@@ -361,22 +361,26 @@ References + Appendices
 
 ## Known Issues & Open Questions
 
-| # | Issue | Severity | Status | Notes |
-|---|-------|----------|--------|-------|
-| 1 | ALSAT-2B data remains inaccessible via ASAL | Medium | Documented | Substitute strategy validated; H1 conditional |
-| 2 | No dedicated GPU available locally | High | Mitigated | Cloud GPU planned (Kaggle) |
-| 3 | Sentinel-2 pilot uses single date | Medium | Documented | Full acquisition spans 2018–2024 |
-| 4 | Single AOI in pilot | Medium | Documented | 8-AOI plan covers diverse land covers |
-| 5 | PROBA-V download not yet tested | Low | Pending approval | 675 MB file; checksum and URL verified |
-| 6 | FreeLLMAPI API key not extracted | Low | Deferred | Available for LLM assistance; not blocking research |
-| 7 | Tiling implementation pending | Medium | In design | Code structure ready; awaiting data |
-| 8 | Integration tests pending | Medium | Pending | All unit tests pass; integration requires full data |
-| 9 | `test_evaluation/` test suite empty | Medium | Not started | 0 tests; need to implement evaluation metric tests |
-| 10 | File count discrepancies in prior docs | Low | Corrected | docs/ has 15 files (not 10), scripts/ has 4 (not 5), test breakdown was 12+26+0 (not 12+12+14) |
+> **Snapshot note (2026-11-13).** The items below were resolved, mitigated or
+> documented during Phases 3–9. The "Final status" column records the outcome; current
+> open items are listed at the end of `research/research_log.md`.
+
+| # | Issue | Severity | Status (2026-11-13) | Notes | Final status |
+|---|-------|----------|--------|-------|--------------|
+| 1 | ALSAT-2B data remains inaccessible via ASAL | Medium | Documented | Substitute strategy validated; H1 conditional | Remains documented |
+| 2 | No dedicated GPU available locally | High | Mitigated | Cloud GPU planned (Kaggle) | Mitigated — Kaggle 2×T4 |
+| 3 | Sentinel-2 pilot uses single date | Medium | Documented | Full acquisition spans 2018–2024 | Resolved — full acquisition |
+| 4 | Single AOI in pilot | Medium | Documented | 8-AOI plan covers diverse land covers | Resolved — 8 AOIs, 87/88 scenes |
+| 5 | PROBA-V download not yet tested | Low | Pending approval | 675 MB file; checksum and URL verified | Resolved — 1,450 imgsets, MD5 verified |
+| 6 | FreeLLMAPI API key not extracted | Low | Deferred | Available for LLM assistance; not blocking research | Resolved — not needed |
+| 7 | Tiling implementation pending | Medium | In design | Code structure ready; awaiting data | Resolved — 14,748 tiles |
+| 8 | Integration tests pending | Medium | Pending | All unit tests pass; integration requires full data | Resolved — 266 tests |
+| 9 | `test_evaluation/` test suite empty | Medium | Not started | 0 tests; need to implement evaluation metric tests | Resolved — `test_metrics.py` added |
+| 10 | File count discrepancies in prior docs | Low | Corrected | docs/ has 15 files (not 10), scripts/ has 4 (not 5), test breakdown was 12+26+0 (not 12+12+14) | Corrected |
 
 ---
 
-## Exact Next Steps (Upon Supervisor Approval)
+## Exact Next Steps (historical — all completed)
 
 1. **Approve full Sentinel-2 acquisition** (8 AOIs, ~50–60 GB)
 2. **Approve PROBA-V download test** (675 MB)
@@ -392,7 +396,7 @@ References + Appendices
 
 ---
 
-## Evidence Checklist (What Can Be Verified Right Now)
+## Evidence Checklist (2026-11-13 snapshot)
 
 - [x] `README.md` accurately reflects project state
 - [x] 38/38 unit tests pass (`pytest tests/ -v --tb=short`)
@@ -409,7 +413,7 @@ References + Appendices
 
 ---
 
-## File Inventory (Actual, as of 2026-11-13)
+## File Inventory (2026-11-13 snapshot; historical)
 
 ### Root level
 - `AGENTS.md`, `README.md`, `PHASE_0_REPORT.md`, `PROJECT_UPDATE.md`, `.gitignore`, `.env.example`
@@ -467,7 +471,7 @@ References + Appendices
 
 ---
 
-## Phase 4 — Baseline Implementation (IN PROGRESS)
+## Phase 4 — Baseline Implementation (COMPLETE, 2026-11-15)
 
 **Date:** 2026-11-15
 **Report:** [`docs/phase_4_baseline.md`](docs/phase_4_baseline.md)
@@ -512,7 +516,7 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
 **RULE FOR FUTURE AGENTS:** Every agent must read `PROJECT_UPDATE.md` before starting any work and update it after every meaningful change, especially model, methodology, configuration, dataset, or experiment changes.
 ---
 
-## Kaggle Upload Status (in progress, paused 2026-11-16)
+## Kaggle Upload Status (superseded — completed 2026-11-16, see next section)
 
 - Single-version upload script: scripts/kaggle_upload_single_version.py (resumable).
 - Progress saved: 20/33 blobs (17 metadata + 3 tile zips: BR_01_train, BR_01_val, CL_01_train).
@@ -653,7 +657,12 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
   EDSR improves both fidelity AND reduces hallucinations.
 
 
-## Phase 5b IN PROGRESS (2026-11-18) - Multi-model training (SwinIR + Real-ESRGAN)
+## Phase 5b — NOT COMPLETED (SwinIR + Real-ESRGAN)
+
+> **Final status (2026-11-28).** No SwinIR or Real-ESRGAN checkpoint exists. The
+> runs below were abandoned after the failures documented here; only EDSR-small is
+> reported. The planned 3-way comparison was not produced.
+
 
 ### Scripts
 - data/kaggle_stage_swinir/phase5_swinir.py: SwinIR-base (6 layers, 180 embed, 6 heads,
@@ -663,7 +672,7 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
   64 feats + VGGStyleDiscriminator, max 50k iters capped from 400k, L1+perceptual+GAN,
   patch 128, lr 1e-4, seed 456). Perceptual loss already handles 4 channels.
 
-### Kernels (both RUNNING)
+### Kernels (attempted — both abandoned)
 - aymencharafedn/phase-5-swinir-base-x4-training-v2 (v2, GPU, internet, both datasets)
 - aymencharafedn/phase-5-real-esrgan-x4-training (v1, GPU, internet, both datasets)
 
@@ -671,13 +680,13 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
 - v1 (batch 16, patch 64) hit CUDA OOM after 49 min of training (14.56 GiB GPU, 12.87M params,
   6-stage window attention). Root cause: SwinIR's window attention + 6 transformer stages
   are far more memory-hungry than the CNN EDSR baseline.
-- Fix: batch 16 -> 8 (patch 64 kept for convergence parity). Pushed as v2, now running.
+- Fix: batch 16 -> 8 (patch 64 kept for convergence parity). Pushed as v2; later abandoned.
 
 ### Real-ESRGAN v1 failure (2026-11-18)
 - v1 crashed at model construction with `AttributeError: 'RRDBNet' object has no attribute 'get'`
   (line 183 of realesrgan.py). The script passed an RRDBNet *instance* as `net_g`, but
   RealESRGAN.__init__ expects a *config dict* and builds the RRDBNet itself.
-- Fix: pass `mcfg["model"]["net_g"]` dict directly. Pushed as v2, now running.
+- Fix: pass `mcfg["model"]["net_g"]` dict directly. Pushed as v2; later abandoned.
 
 ### Real-ESRGAN v2 failure (2026-11-18)
 - v2 failed at `trainer._setup_loss` line 345 with `NameError: name 'lr' is not defined` when
@@ -687,16 +696,16 @@ pairs need a MISR dataset class (`SRDataset` is single-LR only).
   `master2-a1-code` dataset can't be versioned (Kaggle API returns 404 on dataset-version
   creation — the upload path is broken on this account), the fix is applied **inline** in
   the kernel script: it reads `src/training/trainer.py` from the mounted dataset and rewrites
-  the buggy line before training starts. Pushed as v3, now running.
+  the buggy line before training starts. Pushed as v3; later abandoned.
 
-### Goal
+### Goal (not achieved)
 3-way comparison (EDSR vs SwinIR vs Real-ESRGAN) for fidelity (PSNR/SSIM/SAM/ERGAS)
-and hallucination rates. Download checkpoints when done, re-run eval + hallucination
-detection, update thesis.
+and hallucination rates. No SwinIR or Real-ESRGAN checkpoint was produced, so this
+comparison is future work.
 
 ---
 
-## Phase 7 � Downstream Task Evaluation (COMPLETE, 2026-11-28)
+## Phase 7 — Downstream Task Evaluation (COMPLETE, 2026-11-28)
 
 ### Approach
 Fixed-backbone protocol (MD-207): a 4-band SmallCNN scene classifier was trained on
@@ -760,3 +769,19 @@ is present. EDSR is better than bicubic but still loses ~54% of task accuracy.
 
 ### Tag
 - v1.1.0 tagged and a GitHub release created from the changelog section.
+
+---
+
+## Documentation refresh (2026-11-28)
+
+All Markdown files were re-audited after the 1.1.0 release. The Phase 0-3 status
+reports were moved to `docs/archive/` and carry a historical banner. Live documents
+(`README.md`, `AGENTS.md`, `docs/experiment_tracking.md`, `docs/methodology_decisions.md`,
+`docs/evaluation.md`, `docs/reproducibility.md`, the thesis outline/draft and
+`research/research_log.md`) now describe the completed project.
+
+The experiment tracker was corrected to list only runs that were actually executed:
+one EDSR-small training run, one hallucination evaluation and one downstream
+classification task (EuroSAT-MS). Detection, segmentation and change detection were
+not run and are labelled as such. The research plan keeps its original schedule with
+an execution note giving the actual completion dates.

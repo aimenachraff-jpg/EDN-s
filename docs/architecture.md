@@ -132,7 +132,7 @@ SR array ──┬── quality metrics ◄── HR reference
 | Tiled inference | Keeps memory bounded for large GeoTIFFs |
 | Separate packaged and research trees | The package stays small and installable; training keeps its full dependencies |
 | Reference-based hallucination | A reference-free detector cannot distinguish invention from uncertainty |
-| Semantic detection behind an interface | A task model is a separate training problem; the interface keeps the option open |
+| Semantic detection behind an interface | A task model is a separate training problem; Phase 7 trained one for EuroSAT-MS classification |
 
 ## Extension points
 

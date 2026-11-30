@@ -154,9 +154,18 @@ Config: [`configs/models/edsr_small.yaml`](../configs/models/edsr_small.yaml).
 - LR generated with `ALSAT2BDegradation.forward_ms_only`, seed 42.
 - SR produced by EDSR-small (CPU) and bicubic ×4.
 - `HallucinationDetector.detect_all(sr, hr)` for both methods.
-- Semantic category skipped (no task model).
 - Output: `results/metrics/phase6_hallucination.json` and
   `results/metrics/phase6_per_tile.jsonl`.
+
+### Downstream semantic (Phase 7)
+
+- EuroSAT-MS, 10 classes, 4,139 test patches.
+- 4-band SmallCNN trained on HR patches (12 epochs, AdamW 1e-3, cosine, seed 42),
+  then frozen.
+- Evaluated on HR, bicubic ×4 and EDSR-small reconstructions.
+- Output: `results/metrics/phase7_eurosat.json`.
+- Caveats: EuroSAT is L1C TOA reflectance and the EDSR checkpoint was trained on
+  EuroSAT patches, not the Sentinel-2 checkpoint. Only classification was run.
 
 ### Statistical analysis
 
@@ -203,6 +212,7 @@ Dataset acquisition and tiling scripts are in `scripts/`:
 | `prepare_pairs.py` | LR/HR pair generation |
 | `eval_bicubic_baseline.py` | Bicubic baseline |
 | `phase6_hallucination.py` | Hallucination evaluation |
+| `kaggle_phase7_eurosat.py` | Phase 7 downstream classification (Kaggle GPU) |
 | `phase8_statistical_analysis.py` | Statistical tests |
 
 ---
@@ -216,5 +226,5 @@ Dataset acquisition and tiling scripts are in `scripts/`:
 | 30 validation pairs | Wide confidence intervals |
 | Per-pair PSNR not saved | Paired test is approximated |
 | GPU nondeterminism | Small numerical differences possible |
-| Semantic detection not run | No semantic hallucination results |
-| Downstream tasks not trained | No task-driven evaluation results |
+| Downstream scope | Phase 7 evaluated EuroSAT classification only; detection, segmentation and change detection were not run |
+| EuroSAT domain gap | L1C TOA patches and an EDSR checkpoint trained on EuroSAT, not the Sentinel-2 checkpoint |

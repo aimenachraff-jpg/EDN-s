@@ -58,16 +58,22 @@ For each clean test tile (nan_fraction == 0.0):
 - `results/metrics/phase6_hallucination.json` (aggregated summary)
 - `scripts/phase6_hallucination.py` (resume-safe, `--max_tiles` cap for pilots)
 
-## H2 / downstream tasks (deferred)
+## H2 / downstream tasks
 
-- **Semantic detection** skipped (no task model provided). `FixedBackboneEvaluator`
-  (`src/downstream/tasks.py`) is available but requires training a task model on HR.
+> **Follow-up (2026-11-28).** Phase 7 later ran the semantic axis: a frozen EuroSAT-MS
+> classifier on 4,139 test patches gave HR 0.9778, bicubic 0.3762 and EDSR 0.4450
+> (61.5% and 54.5% relative drops, both detected). Expert-annotation validation (H2)
+> was still not run.
+
+- **Semantic detection at the time of Phase 6** was skipped (no task model provided).
+  `FixedBackboneEvaluator` (`src/downstream/tasks.py`) was available but required
+  training a task model on HR; Phase 7 did that for classification.
 - **Expert-annotation validation** (`validate_hallucination_metrics`) requires manual
   labels from domain experts — out of scope for the automated run.
-- Both are documented as future work; the detection framework and evaluator are
-  implemented and ready to use if labels/models become available.
+- H2 remains future work; the detection framework and evaluator are implemented and
+  ready to use if labels become available.
 
 ## Next
 
-Thesis writing & final validation (Phase 9). Statistical analysis (Phase 8) if needed.
-All core results are in `results/metrics/`.
+All phases are complete (2026-11-28). Core results are in `results/metrics/`; the
+thesis is `thesis/main.pdf`.

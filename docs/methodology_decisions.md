@@ -2,8 +2,8 @@
 
 **Project**: MASTER2-A1 — Hallucination-Aware SR Evaluation for ALSAT-2B  
 **Purpose**: Record all methodological decisions with rationale and alternatives considered  
-**Status**: Phase 2 Complete — All Major Decisions Documented  
-**Last Updated**: 2026-11-12
+**Status**: Phase 9 complete — decisions through 2026-11-28 documented  
+**Last Updated**: 2026-11-28
 
 ---
 
@@ -248,7 +248,13 @@ Each decision follows this format:
   - C: Fine-tune on SR
 - **Decision**: Fixed-backbone — task models trained on HR, frozen, evaluated on SR outputs
 - **Rationale**: Isolates SR quality effect; standard in SR literature; prevents task model compensation
-- **Implications**: 4 tasks: Classification (EuroSAT), Detection (OSM), Segmentation (LandCover.ai), CD (OSCD)
+- **Implications**: The protocol supports four tasks: Classification (EuroSAT),
+  Detection (OSM), Segmentation (LandCover.ai), CD (OSCD)
+- **Execution note (2026-11-28)**: only the EuroSAT-MS classification task was executed
+  (4,139 test patches; HR 0.9778, bicubic 0.3762, EDSR 0.4450). Detection, segmentation
+  and change detection were not run. The classifier was a 4-band SmallCNN trained on
+  EuroSAT HR patches; the EDSR checkpoint used here was trained on EuroSAT patches, not
+  the Sentinel-2 checkpoint.
 
 ### MD-208: Downstream Task Datasets
 - **Date**: 2026-11-12
@@ -260,6 +266,8 @@ Each decision follows this format:
   - Segmentation: LandCover.ai / custom Sentinel-2 labels
   - Change Detection: OSCD (Sentinel-2, 2 dates)
 - **Rationale**: Established benchmarks; compatible with Sentinel-2 10m; open access
+- **Execution note (2026-11-28)**: EuroSAT-MS was used for classification. The other
+  datasets listed here were not acquired or evaluated.
 
 ---
 
@@ -364,7 +372,7 @@ Each decision follows this format:
 | MD-204 | 4.4 | — | `detection.py` | — |
 | MD-205 | 4.4 | — | `metrics.py` (`hallucination_index`) | — |
 | MD-206 | 4.4 | — | `metrics.py` (`spectral_consistency_index`) | — |
-| MD-207 | 5.3 | — | `tasks.py` | — |
+| MD-207 | 5.3 | — | `src/edns/downstream/classifier.py`, `scripts/kaggle_phase7_eurosat.py` | — |
 | MD-208 | 5.3 | — | `tasks.py` | — |
 | MD-209 | 5.4 | — | `metrics.py` (`bootstrap_ci`) | — |
 | MD-210 | 5.4 | — | `metrics.py` | — |

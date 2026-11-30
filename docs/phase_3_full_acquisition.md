@@ -1,5 +1,10 @@
 # Phase 3 — Full-Scale Data Acquisition Report
 
+> **Historical record.** This Phase 3 report was written on 2026-11-15 and is kept
+> as a point-in-time record, not a description of the current project. Current status
+> (2026-11-28): Phase 9 complete, `edns` 1.1.0 released. See [README](../README.md) for the
+> current state.
+
 **Date:** 2026-11-15
 **Status:** COMPLETE — acquisition, tiling, and train-only normalization all verified
 **Commits:** `bde23c9` (PROBA-V), `c39ccac` (normalization+tiling), `11234a2` (acquisition hardening), `42edbca` (tiling parse fix), void-fix commit (this batch)

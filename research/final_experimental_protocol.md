@@ -2,7 +2,7 @@
 
 **Project**: MASTER2-A1 — Hallucination-Aware and Task-Driven Evaluation of Super-Resolution for ALSAT-2B Satellite Imagery  
 **Phase**: 2 — Experimental Protocol Freeze  
-**Date**: 2025-11-12  
+**Date**: 2026-11-12  
 **Status**: DRAFT FOR APPROVAL (requires human sign-off)
 
 ---

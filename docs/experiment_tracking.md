@@ -1,8 +1,11 @@
 # Experiment Tracking Documentation
 
 **Project**: MASTER2-A1 — Hallucination-Aware SR Evaluation for ALSAT-2B  
-**Status**: Phase 2 Complete — Protocol Ready for Execution  
-**Tracking Backend**: MLflow (local + cloud), Git commits, config versioning
+**Status**: Phase 9 complete — all executed experiments recorded (2026-11-28)  
+**Tracking Backend**: Git commits, JSON metric files and Kaggle kernel versions  
+**MLflow note**: The MLflow layout below is the original design. The reported runs were not
+tracked in an MLflow server; each result is traceable to a commit, a script and a JSON file
+under `results/metrics/`.
 
 ---
 
@@ -65,24 +68,36 @@
 
 ### Phase 5: SR Experiments
 - **Experiment**: `p5_sr_experiments`
-- **Runs**: Full factorial (4 models × 3 degradations × 2 seeds = 24 runs)
+- **Runs executed**: 1 — EDSR-small, Wald ×4, seed 42, 300 epochs on Kaggle 2×T4
 - **Key Metrics**: PSNR, SSIM, LPIPS, SAM, ERGAS, SCI, QNR, HF_energy, hallucination_index
 
 ### Phase 6: Hallucination Evaluation
 - **Experiment**: `p6_hallucination_evaluation`
-- **Runs**: Detection on all SR outputs + human annotation protocol
-- **Key Metrics**: Per-category detection rates, Fleiss' κ, composite hallucination index
+- **Runs executed**: 1 — EDSR-small vs bicubic on 1,742 clean test tiles
+- **Key Metrics**: Per-category detection rates, composite hallucination index
+- **Not executed**: the human annotation protocol is implemented but was not run
 
 ### Phase 7: Downstream Evaluation
 - **Experiment**: `p7_downstream_evaluation`
-- **Runs**: Fixed-backbone evaluation on 4 tasks × all SR methods
-- **Key Metrics**: mIoU, OA, Kappa (classification); mAP@0.5, mAP@0.5:0.95 (detection); mIoU (segmentation); F1, IoU (change detection)
+- **Runs executed**: 1 — EuroSAT-MS 10-class classification, fixed backbone, 4,139 test patches
+- **Key Metrics**: accuracy, macro-F1, relative task drop, semantic hallucination rate
+- **Not executed**: detection, segmentation and change detection (see the MD-207 execution
+  note in `docs/methodology_decisions.md`)
+
+### Recorded results
+
+| Phase | Run | Result | Source |
+|---|---|---|---|
+| 5 | EDSR-small vs bicubic, 30 val pairs | 24.86 dB vs 21.83 dB (+3.03 dB) | `results/metrics/phase5_edsr_small_eval.json` |
+| 6 | Hallucination, 1,742 clean test tiles | 6.89% vs 13.03% | `results/metrics/phase6_hallucination.json` |
+| 7 | EuroSAT-MS classification, 4,139 patches | HR 0.9778; bicubic 0.3762; EDSR 0.4450 | `results/metrics/phase7_eurosat.json` |
+| 8 | Paired statistics | Cohen's d 6.19; McNemar p<0.001 (textural/spectral) | `results/metrics/phase8_statistical_analysis.json` |
 
 ---
 
 ## 4. Parameter Logging Schema
 
-### Model Parameters (logged at run start)
+### Model Parameters (example schema from the planned config; the executed run used 300 epochs)
 ```yaml
 model:
   name: edsr_small
@@ -160,10 +175,11 @@ compute:
 
 ## 6. Git Integration
 
-### Commit Tagging
-| Phase | Tag Format | Example |
+### Commit Tagging (planned scheme — not created)
+
+| Phase | Planned tag format | Example |
 |-------|------------|---------|
-| Phase 0 | `phase-0-complete` | `phase-0-complete` (commit 004e0e4) |
+| Phase 0 | `phase-0-complete` | `phase-0-complete` |
 | Phase 1 | `phase-1-complete` | `phase-1-complete` |
 | Phase 2 | `phase-2-complete` | `phase-2-protocol-finalized` |
 | Phase 3 | `phase-3-data-ready` | |
@@ -176,6 +192,9 @@ compute:
 
 ### Config Versioning
 All YAML configs in `configs/` are tracked in Git. Each experiment run logs the Git SHA.
+
+Only the release tag `v1.1.0` exists. The per-phase tags in the table above were planned
+and were not created; phase completion is recorded in `PROJECT_UPDATE.md`.
 
 ```bash
 # Get config at experiment time
@@ -228,15 +247,18 @@ WHERE experiment_id = 'p7_downstream_evaluation'
 
 ---
 
-## 9. Phase 2 → Phase 3 Handoff
+## 9. Phase 2 → Phase 3 Handoff (historical)
 
-### What's Ready
+> This is the original Phase 2 handoff. All phases have since completed; the unchecked
+> items below were either unnecessary for the thesis or remain optional follow-ups.
+
+### What was ready
 - [x] MLflow tracking infrastructure in `src/training/trainer.py`
 - [x] Config files versioned in `configs/`
 - [x] Naming convention documented
 - [x] Artifact paths defined
 
-### What Needs Setup (Phase 3)
+### What was planned for Phase 3
 - [ ] MLflow server on cloud (Kaggle/DagsHub/self-hosted)
 - [ ] S3/artifact store for large checkpoints
 - [ ] Automated run comparison dashboard
